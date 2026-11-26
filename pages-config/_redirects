@@ -1,0 +1,8 @@
+# Old guide addresses kept alive, mirroring the redirect map that used to live
+# in worker/index.js. Cloudflare Pages applies the first matching rule.
+
+/guides/how-qr-codes-work              /guides/why-qr-code-not-scanning              301
+/guides/wifi-qr-codes                  /guides/wifi-qr-code-guests                   301
+/guides/menu-qr-codes                  /guides/restaurant-menu-qr-code               301
+/guides/business-card-qr-codes         /guides/vcard-qr-code-business-card           301
+/guides/qr-code-colours-and-logos      /guides/printed-qr-code-size-contrast-quiet-zone  301
