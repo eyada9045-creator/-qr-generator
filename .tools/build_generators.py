@@ -61,6 +61,7 @@ SITE = {
         "steps": "How to make it", "more": "More generators", "guide_label": "Related guide",
         "footer": "Free bilingual QR codes, made in your browser.", "cookie": "Cookie settings",
         "privacy": "Privacy", "about": "About", "guides_label": "Guides",
+        "terms": "Terms of Service",
         "guide_cta": "Read the matching guide", "all_cta": "Browse all 20 generators",
     },
     "ar": {
@@ -73,6 +74,7 @@ SITE = {
         "steps": "كيف تنشئه", "more": "مولدات أخرى", "guide_label": "الدليل المرتبط",
         "footer": "باركود QR مجاني بالعربية والإنجليزية، يُنشأ في متصفحك.", "cookie": "إعدادات ملفات تعريف الارتباط",
         "privacy": "الخصوصية", "about": "من نحن", "guides_label": "الأدلة",
+        "terms": "شروط الخدمة",
         "guide_cta": "اقرأ الدليل المرتبط", "all_cta": "استعرض كل المولدات العشرين",
     },
 }
@@ -222,8 +224,8 @@ def header(lang, slugs):
 def footer(lang):
     s = SITE[lang]
     links = "\n".join(f'      <a href="{href}">{label}</a>' for label, href in s["nav"])
-    links += f'\n      <a href="{s["home"]}">{s["guides_label"]}</a>'
-    links += f'\n      <a href="/privacy#cookies" data-cookie-settings>{s["cookie"]}</a>'
+    links += f'\n      <a href="{"/ar/terms" if lang == "ar" else "/terms"}">{s["terms"]}</a>'
+    links += f'\n      <a href="{s["home"]}privacy#cookies" data-cookie-settings>{s["cookie"]}</a>'
     return f"""<footer class="site-footer">
   <div class="wrap footer-inner">
     <p><strong>QR Generator</strong> &middot; {s['footer']}</p>
@@ -399,7 +401,8 @@ def main():
                ("/guides/", "/guides/", "/ar/guides/"), ("/ar/guides/", "/guides/", "/ar/guides/"),
                ("/about", "/about", "/ar/about"), ("/ar/about", "/about", "/ar/about"),
                ("/contact", "/contact", "/ar/contact"), ("/ar/contact", "/contact", "/ar/contact"),
-               ("/privacy", "/privacy", "/ar/privacy"), ("/ar/privacy", "/privacy", "/ar/privacy")]
+               ("/privacy", "/privacy", "/ar/privacy"), ("/ar/privacy", "/privacy", "/ar/privacy"),
+               ("/terms", "/terms", "/ar/terms"), ("/ar/terms", "/terms", "/ar/terms")]
     for entry in items:
         entries.append((f"/{entry['slug']['en']}", f"/{entry['slug']['en']}", f"/ar/{entry['slug']['ar']}"))
         entries.append((f"/ar/{entry['slug']['ar']}", f"/{entry['slug']['en']}", f"/ar/{entry['slug']['ar']}"))
