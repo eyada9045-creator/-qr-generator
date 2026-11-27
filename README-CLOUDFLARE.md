@@ -72,18 +72,27 @@ easyqr-dist
 
 | Time | Name | Required | Meaning |
 | --- | --- | --- | --- |
-| Build | `SITE_ORIGIN` | Recommended | Absolute origin used in canonical tags, `og:url`, structured data, `sitemap.xml` and `robots.txt`. Example: `https://qr-generator.pages.dev`. Omit it and the pages keep the old Freebuff origin. |
+| Build | `SITE_ORIGIN` | Optional | Absolute origin used in canonical tags, hreflang, `og:url`, `og:image`, structured data, `sitemap.xml` and `robots.txt`. The default lives in **one place**: `DEFAULT_ORIGIN` at the top of `build_site.py` (`https://qr-generator-5ti.pages.dev`). Set the variable only to build for a different origin, e.g. a preview. |
 | Runtime | — | None | Nothing is read at runtime. |
 
-So in Cloudflare Pages → Settings → Environment variables, add **one** variable
-for Production (and Preview, using the preview URL):
+So in Cloudflare Pages → Settings → Environment variables you usually add
+**nothing**: the site address is defined once, in `build_site.py`:
+
+```python
+DEFAULT_ORIGIN = "https://qr-generator-5ti.pages.dev"
+```
+
+Every absolute URL in the output (canonical, hreflang, `og:url`, `og:image`,
+JSON-LD `url`, `sitemap.xml`, `robots.txt`) is written from that value, and any
+`*.pages.dev` or `*.freebuff.site` URL left in the source is treated as an old
+address and rewritten. To move to a custom domain, change that one line and
+redeploy.
+
+For a one-off build against another origin, without editing the file:
 
 ```
-SITE_ORIGIN = https://<your-project>.pages.dev
+SITE_ORIGIN = https://preview.pages.dev
 ```
-
-(Once you attach a custom domain, change it to `https://your-domain.com` and
-redeploy so canonicals match the live address.)
 
 ---
 
@@ -95,7 +104,7 @@ redeploy so canonicals match the live address.)
 | --- | --- |
 | `easyqr.json` deploy manifest (Freebuff Sites) | Cloudflare Pages project settings |
 | `worker/index.js` (security headers, cache headers, 404 fallback, old-URL redirects) | `pages-config/_headers` and `pages-config/_redirects`; `404.html` is served automatically by Pages for unknown paths |
-| Public URL `easyqr-73ydnd.freebuff.site` | `SITE_ORIGIN` build variable |
+| Public URL `easyqr-73ydnd.freebuff.site` | one constant, `DEFAULT_ORIGIN` in `build_site.py` |
 | Freebuff preview/publish pipeline | GitHub → Cloudflare Pages Git integration |
 
 No accounts, logins or cookies are needed: the site never authenticates and
@@ -130,8 +139,9 @@ tooling junk, so nothing large or generated is committed.
    * **Build command:** `npm run build`
    * **Build output directory:** `easyqr-dist`
    * **Root directory:** `/` (leave blank)
-4. **Environment variables:** `SITE_ORIGIN` = `https://<project>.pages.dev`
-   (add for both Production and Preview).
+4. **Environment variables:** none needed. The address comes from
+   `DEFAULT_ORIGIN` in `build_site.py`; add `SITE_ORIGIN` only if this project
+   must be built for a different origin.
 5. **Save and Deploy.** First build takes about a minute.
 
 Alternatively, deploy from your machine without Git:
@@ -146,7 +156,7 @@ npx wrangler pages deploy easyqr-dist --project-name qr-generator
 ## 9. Verify the deployment
 
 ```bash
-BASE=https://<project>.pages.dev
+BASE=https://qr-generator-5ti.pages.dev
 for p in / /ar/ /wifi-qr-code-generator /ar/wifi-qr-code /guides/ /ar/guides/ /privacy /sitemap.xml /robots.txt; do
   printf "%-28s %s\n" "$p" "$(curl -s -o /dev/null -w '%{http_code}' "$BASE$p")"
 done
@@ -169,7 +179,14 @@ Then in a browser, on the deployed URL:
 ## 10. Custom domain (optional, still free)
 
 Pages → your project → **Custom domains** → add your domain and follow the DNS
-instructions. Then update `SITE_ORIGIN` to the custom domain and redeploy.
+instructions. Then change the one line in `build_site.py`:
+
+```python
+DEFAULT_ORIGIN = "https://your-domain.com"
+```
+
+commit, and let Pages rebuild, so canonicals, `og:url`, JSON-LD and the sitemap
+all follow the new address.
 
 ---
 
@@ -181,3 +198,12 @@ instructions. Then update `SITE_ORIGIN` to the custom domain and redeploy.
 * If a build ever fails on Cloudflare, run `npm run build` locally, commit
   `easyqr-dist/`, and set the Pages build command blank with output directory
   `easyqr-dist` — the output is plain static files and needs no builder.
+* The address is defined once, in `DEFAULT_ORIGIN` in `build_site.py`. Old
+  `*.pages.dev` and `*.freebuff.site` URLs in the source (including the bare
+  host printed in the "are QR codes safe" guide) are rewritten at build time,
+  so `grep -r freebuff easyqr-dist/` is the quick check that nothing leaked.
+* A 301 from the previous Freebuff host to `qr-generator-5ti.pages.dev` cannot
+  be created from this repository: `_redirects` in Cloudflare Pages matches
+  paths only, not request hosts, and `easyqr-73ydnd.freebuff.site` is not a
+  domain in this Cloudflare account. Canonicals and the sitemap now name the
+  new address, which is what tells search engines which copy to keep.

@@ -14,3 +14,6 @@ easyqr-dist/
 *.pyc
 .tools/guide_data/__pycache__/
 .tools/generator_data/__pycache__/
+
+# Wrangler's local dev cache (Cloudflare Pages emulator).
+.wrangler/
