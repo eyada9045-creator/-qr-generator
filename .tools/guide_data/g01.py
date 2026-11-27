@@ -11,8 +11,8 @@ GUIDES = [
         "cta_ar": "افتح مولّد الروابط",
         "read": 8,
         "qr": {
-            "text": "https://easyqr-73ydnd.freebuff.site/",
-            "text_ar": "https://easyqr-73ydnd.freebuff.site/?lang=ar",
+            "text": "https://qr-generator-5ti.pages.dev/",
+            "text_ar": "https://qr-generator-5ti.pages.dev/?lang=ar",
             "alt_en": "A link QR code that opens this website",
             "alt_ar": "رمز QR لرابط يفتح هذا الموقع",
             "cap_en": ("<strong>Made with this site's link generator.</strong> The address inside is "
@@ -76,7 +76,7 @@ GUIDES = [
 
     <h2 id="later">When the link has to change</h2>
     <p>A code made here is static: the address lives inside the picture. If the page moves, the printed code keeps pointing at the old address, and the only fix is a new print.</p>
-    <p>If the destination will change &mdash; a seasonal menu, a campaign page &mdash; point the code at a short link you own, such as <code>yourdomain.com/qr-menu</code>, and change where that redirect goes. One printed code, one editable target: the honest version of what paid services sell as a "dynamic" code.</p>
+    <p>If the destination will change &mdash; a seasonal menu, a campaign page &mdash; point the code at a short link you own, such as <code>yourdomain.com/qr-menu</code>, and change where that redirect goes. One printed code, one editable target: the honest version of what paid services sell as a \"dynamic\" code.</p>
 """,
             "faq": [
                 ("Can I test a code without a phone?",
