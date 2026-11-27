@@ -8,15 +8,15 @@
   var KEY = 'qrgen-cookie-choice';
   var TEXT = {
     en: {
-      body: 'QR Generator is free thanks to advertising. Google and its partners may use cookies to show and personalise ads based on your visits. Your QR content never leaves your browser.',
-      short: 'Cookies for ads only. Your QR content stays in your browser.',
+      body: 'QR Generator is free and may show ads. If ads are shown, Google and its partners may use cookies to show and personalise them based on your visits. Your QR content never leaves your browser.',
+      short: 'No ad cookies are set today. Your QR content stays in your browser.',
       link: 'Privacy policy',
       accept: 'Accept',
       decline: 'Decline'
     },
     ar: {
-      body: '‏QR Generator مجاني بفضل الإعلانات. قد تستخدم Google وشركاؤها ملفات تعريف الارتباط لعرض الإعلانات وتخصيصها بناءً على زياراتك. محتوى رموزك لا يغادر متصفحك أبدًا.',
-      short: 'ملفات تعريف الارتباط للإعلانات فقط. محتوى رموزك يبقى في متصفحك.',
+      body: '‏QR Generator مجاني وقد يعرض إعلانات. وإذا عُرضت إعلانات فقد تستخدم Google وشركاؤها ملفات تعريف الارتباط لعرضها وتخصيصها بناءً على زياراتك. محتوى رموزك لا يغادر متصفحك أبدًا.',
+      short: 'لا تُضبط ملفات ارتباط إعلانية اليوم. محتوى رموزك يبقى في متصفحك.',
       link: 'سياسة الخصوصية',
       accept: 'موافق',
       decline: 'رفض'
@@ -24,6 +24,16 @@
   };
 
   var banner = null;
+
+  /* The footer's terms link is written in the page's own language. The home
+     page can also render the other language in place, so keep that one label
+     in step with the document language. */
+  var TERMS = { en: 'Terms of Service', ar: 'شروط الخدمة' };
+
+  function syncTermsLabel() {
+    var link = document.getElementById('footer-terms');
+    if (link) { link.textContent = TERMS[lang()]; }
+  }
 
   function lang() {
     return document.documentElement.lang === 'ar' ? 'ar' : 'en';
@@ -62,6 +72,7 @@
   }
 
   function render() {
+    syncTermsLabel();
     if (!banner) { return; }
     var copy = TEXT[lang()];
     // Two lengths of the same notice: the full paragraph on wide screens, one
@@ -105,6 +116,7 @@
   }
 
   function init() {
+    syncTermsLabel();
     var saved = read();
     if (saved) {
       applyConsent(saved === 'accepted');

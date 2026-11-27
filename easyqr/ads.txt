@@ -1,0 +1,11 @@
+# ads.txt for QR Generator — https://qr-generator-5ti.pages.dev
+#
+# No advertising is enabled on this site yet, so no advertising system is
+# authorized to sell inventory here. This file is intentionally comment-only:
+# an empty seller list is valid and is the honest state before AdSense approval.
+#
+# When the Google AdSense account is approved, add the line below and replace
+# pub-XXXXXXXXXXXXXXXX with the Publisher ID shown in AdSense under
+# Account > Account information ("pub-" followed by 16 digits).
+#
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
