@@ -11,8 +11,8 @@ GUIDES = [
         "cta_ar": "أنشئ رمزًا جديدًا",
         "read": 8,
         "qr": {
-            "text": "https://easyqr-73ydnd.freebuff.site/",
-            "text_ar": "https://easyqr-73ydnd.freebuff.site/?lang=ar",
+            "text": "https://qr-generator-5ti.pages.dev/",
+            "text_ar": "https://qr-generator-5ti.pages.dev/?lang=ar",
             "alt_en": "A clean high-contrast QR code that scans reliably",
             "alt_ar": "رمز QR نظيف عالي التباين يُمسح بموثوقية",
             "cap_en": ("<strong>The control case.</strong> Large, black on white, square modules, "
