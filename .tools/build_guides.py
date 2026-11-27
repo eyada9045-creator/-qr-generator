@@ -59,8 +59,8 @@ BRAND = """    <a class="brand" href="/" aria-label="{home}">
 NAV = {
     "en": [("Generators", "/#generators"), ("Guides", "/guides/"),
            ("About", "/about"), ("Contact", "/contact"), ("Privacy", "/privacy")],
-    "ar": [("المولّدات", "/?lang=ar#generators"), ("الأدلة", "/ar/guides/"),
-           ("من نحن", "/about"), ("اتصل بنا", "/contact"), ("الخصوصية", "/privacy")],
+    "ar": [("المولّدات", "/ar/#generators"), ("الأدلة", "/ar/guides/"),
+           ("من نحن", "/ar/about"), ("اتصل بنا", "/ar/contact"), ("الخصوصية", "/ar/privacy")],
 }
 
 SITE = {
@@ -69,6 +69,7 @@ SITE = {
         "skip": "Skip to content", "menu": "Menu", "main": "Main",
         "home": "QR Generator home", "footer": "Free bilingual QR codes, made in your browser.",
         "footer_nav": "Footer", "cookie": "Cookie settings", "privacy": "Privacy",
+        "terms": "Terms of Service",
         "other": "/ar/guides/{slug}", "other_label": "العربية", "other_lang": "ar",
         "other_aria": "Read this page in Arabic", "guides": "/guides/",
         "toc": "On this page", "faq": "Frequently asked questions",
@@ -83,6 +84,7 @@ SITE = {
         "home": "الصفحة الرئيسية لمولّد رموز QR",
         "footer": "رموز QR ثنائية اللغة، تُنشأ في متصفحك.",
         "footer_nav": "تذييل", "cookie": "إعدادات ملفات تعريف الارتباط", "privacy": "الخصوصية",
+        "terms": "شروط الخدمة",
         "other": "/guides/{slug}", "other_label": "English", "other_lang": "en",
         "other_aria": "اقرأ هذه الصفحة بالإنجليزية", "guides": "/ar/guides/",
         "toc": "في هذه الصفحة", "faq": "أسئلة شائعة",
@@ -329,7 +331,9 @@ def footer(lang):
     links = []
     for label, href in NAV[lang]:
         links.append(f'      <a href="{href}">{label}</a>')
-    links.append(f'      <a href="/privacy#cookies" data-cookie-settings>{s["cookie"]}</a>')
+    terms_href = "/ar/terms" if lang == "ar" else "/terms"
+    links.append(f'      <a href="{terms_href}">{s["terms"]}</a>')
+    links.append(f'      <a href="{"/ar/privacy" if lang == "ar" else "/privacy"}#cookies" data-cookie-settings>{s["cookie"]}</a>')
     return f"""<footer class="site-footer">
   <div class="wrap footer-inner">
     <p><strong>QR Generator</strong> &middot; {s['footer']}</p>
@@ -385,7 +389,7 @@ def article(guide, lang, index, guides):
     number = index + 1
     byline = (
         f'    <p class="guide-byline">'
-        f'<span>{s["by"]} <a href="/about">{s["team"]}</a></span>'
+        f'<span>{s["by"]} <a href="{"/ar/about" if lang == "ar" else "/about"}">{s["team"]}</a></span>'
         f'<span>{s["published"]} <time datetime="{PUBLISHED}">{DATE_EN if lang == "en" else DATE_AR}</time></span>'
         f'<span>{s["guide"]} {number} {s["of"]} {COUNT}</span>'
         f'<span>{guide["read"]} {s["read"]}</span></p>'
@@ -544,7 +548,8 @@ def write_asset_jobs(guides):
 def write_sitemap(guides):
     urls = []
     for loc, priority in [("/", "1.0"), ("/about", "0.5"), ("/contact", "0.5"),
-                          ("/privacy", "0.5"), ("/guides/", "0.9"), ("/ar/guides/", "0.9")]:
+                          ("/privacy", "0.5"), ("/terms", "0.5"), ("/ar/terms", "0.5"),
+                          ("/guides/", "0.9"), ("/ar/guides/", "0.9")]:
         urls.append((loc, priority))
     for guide in guides:
         urls.append((f"/guides/{guide['slug']}", "0.8"))
