@@ -11,17 +11,17 @@ GUIDES = [
         "cta_ar": "افتح قارئ رموز QR",
         "read": 7,
         "qr": {
-            "text": "https://easyqr-73ydnd.freebuff.site/privacy",
-            "text_ar": "https://easyqr-73ydnd.freebuff.site/privacy",
+            "text": "https://qr-generator-5ti.pages.dev/privacy",
+            "text_ar": "https://qr-generator-5ti.pages.dev/privacy",
             "alt_en": "A QR code pointing to this site's privacy page, for checking where a code leads",
             "alt_ar": "رمز QR يشير إلى صفحة الخصوصية في هذا الموقع، للتحقق من وجهة الرمز",
             "cap_en": ("<strong>Practise checking a destination.</strong> Scan this with your camera, "
                        "but do not tap yet: read the address first. It should say "
-                       "<code>easyqr-73ydnd.freebuff.site/privacy</code>, and only then is it safe "
+                       "<code>qr-generator-5ti.pages.dev/privacy</code>, and only then is it safe "
                        "to open. That two-second habit defeats most QR attacks."),
             "cap_ar": ("<strong>تدرّب على فحص الوجهة.</strong> امسح هذا بكاميرتك، لكن لا تضغط بعد: "
                        "اقرأ العنوان أولًا. يجب أن يظهر "
-                       "<code>easyqr-73ydnd.freebuff.site/privacy</code>، وعندها فقط يصبح فتحه آمنًا. "
+                       "<code>qr-generator-5ti.pages.dev/privacy</code>، وعندها فقط يصبح فتحه آمنًا. "
                        "هذه العادة التي تستغرق ثانيتين تُفشل معظم هجمات QR."),
         },
         "en": {
@@ -80,83 +80,17 @@ GUIDES = [
 
     <h2 id="inspect">Check a code without scanning it</h2>
     <p>A scanner app or the reader on this site will decode a code and show the text, so you can inspect a suspicious flyer without opening anything. Photograph the code, upload the photo to the <a href="/#reader">reader</a>, and read the result before deciding. On a phone, long-pressing a code in a photo also offers to read it, and you can usually see the address before confirming.</p>
-""",
-            "faq": [
-                ("Are QR codes made in a browser safe to use?",
-                 "Codes made here are generated on your own device, with no signup and no watermark, so the content never leaves your browser. Whether a code is safe depends on where it points, not on how it was made."),
-                ("Can a QR code give my phone a virus?",
-                 "Not by itself. It can open a download page or a malicious site, but something still has to be installed or a password entered. Keep the phone's software updated and you remove most of the remaining risk."),
-                ("Are codes from big brands safe?",
-                 "Usually, but check the address anyway. Attackers print convincing fake flyers with real-looking branding, and a sticker on a genuine poster looks genuine too."),
-                ("What should I do about a suspicious code in a public place?",
-                 "Do not scan it. Tell the business or the venue, since a sticker over their code is their problem to remove, and photograph it if you want to report it."),
-            ],
-        },
-        "ar": {
-            "title": "هل رموز QR آمنة؟ كيف تكتشف رمزًا مزيّفًا",
-            "desc": "رمز QR مجرد نص، والخطر في الوجهة التي يرسلك إليها. كيف تكتشف الملصق المزيّف على المناضد، وفحص الثواني الخمس الذي يوقف الاحتيال قبل المسح.",
-            "lede": ("لا يستطيع رمز QR أن يثبّت فيروسًا بنفسه، ولا أن يقرأ هاتفك. كل ما يستطيعه أن "
-                     "يعطيك نصًا، غالبًا عنوان موقع، يعرض هاتفك فتحه. وهذا يجعل معظم الرموز آمنة "
-                     "وقليلًا منها خطرًا فعلًا، والفرق مرئي قبل أن تضغط."),
-            "body": """
-    <h2 id="what-it-can-do">ما يستطيع الرمز فعله وما لا يستطيع</h2>
-    <p>رمز QR وعاء. يحمل نصًا: رابطًا أو كلمة مرور واي فاي أو رقم هاتف أو مدخل تقويم. ويفكّ هاتفك النص ويعرض إجراءً، وأنت تقرر إن كنت ستتخذه.</p>
-    <p>ولا يستطيع:</p>
-    <ul>
-      <li><strong>تثبيت تطبيق بصمت.</strong> فقد يعرض الرمز تنزيلًا، لكنك تؤكد ذلك بنفسك.</li>
-      <li><strong>قراءة جهات اتصالك أو صورك.</strong> فذلك يحتاج طلب إذن داخل تطبيق حقيقي، لا نمط مربعات.</li>
-      <li><strong>الوصول إلى تطبيق بنكك.</strong> يستطيع فتح صفحة ويب تقلّده، وهذا هو الخطر الفعلي.</li>
-    </ul>
-    <p>فالخطر ليس في النمط أبدًا؛ إنه في الوجهة، وفي عجلة من يحمل الهاتف.</p>
-
-    <h2 id="attacks">أربعة هجمات تستحق المعرفة</h2>
-    <ul>
-      <li><strong>تبديل الملصق.</strong> يلصق أحدهم رمزه فوق الرمز الحقيقي في عداد مواقف أو طاولة مطعم أو خزانة طرود، فيذهب دفعك إليه. ويبدو الرمز شرعيًا لأنه ملصق حيث كان الحقيقي.</li>
-      <li><strong>صفحة الدخول المزيّفة.</strong> يفتح الرمز صفحة تشبه بنكك أو تخزينك السحابي أو شركة توصيل تمامًا، ثم تطلب تسجيل الدخول «للتأكيد». ولهذا يستحق الرمز في رسالة غير متوقعة الشك.</li>
-      <li><strong>الرابط المختصر.</strong> يخفي العنوان وجهته، وهذا مقبول من علامة معروفة ومؤشر خطر في طلب دفع.</li>
-      <li><strong>العرض الأجمل من الواقع.</strong> منشور برمز يَعِد بخصم كبير أو جائزة، مطبوع على ورقة عادية، خارج متجر حقيقي.</li>
-    </ul>
-
-    <h2 id="check">فحص الثواني الخمس</h2>
-    <ol>
-      <li><strong>لا تضغط فورًا.</strong> يعرض آيفون وأندرويد معاينة بالعنوان قبل فتح أي شيء.</li>
-      <li><strong>اقرأ النطاق</strong> من اليمين إلى النقطة: <code>bank.com.evil.example</code> ليس بنكك مهما كانت بدايته.</li>
-      <li><strong>اشك في طلب تسجيل دخول.</strong> فلا خدمة شرعية تحتاج أن تمسح رمزًا لتسجيل الدخول.</li>
-      <li><strong>انظر إلى الرمز المادي.</strong> هل هو ملصق فوق ملصق أقدم؟ هل هو مائل أو من مادة مختلفة عن اللافتة حوله؟</li>
-      <li><strong>أغلق أي شيء يطلب رقم بطاقة</strong> وأنت تتوقع الدفع لنشاط تعرفه.</li>
-    </ol>
-
-    <h2 id="scanned">إن مسحت شيئًا سيئًا بالفعل</h2>
-    <ul>
-      <li><strong>إن لم يُفتح شيء ولم تُدخل شيئًا،</strong> فأنت على الأرجح بخير. فالرمز وحده لا يفعل شيئًا.</li>
-      <li><strong>إن أدخلت كلمة مرور،</strong> فغيّرها في تلك الخدمة فورًا من جهاز تثق به، وفعّل التحقق بخطوتين.</li>
-      <li><strong>إن أدخلت بيانات بطاقة،</strong> فاتصل ببنكك وجمّد البطاقة واعترض على أي خصم لا تعرفه.</li>
-      <li><strong>إن ثبّت شيئًا،</strong> فاحذف التطبيق وشغّل فحص الأمان في الهاتف؛ وتجنّب تطبيقات «التنظيف» التي تعِد بإصلاحه.</li>
-      <li><strong>أبلغ المكان عن الرمز المادي،</strong> لأن الشخص التالي سيمسح الملصق نفسه.</li>
-    </ul>
-
-    <h2 id="venue">إن كنت تطبع رموزًا بنفسك</h2>
-    <ul>
-      <li><strong>اطبع الرمز داخل التصميم</strong> لا كملصق سائب، وغلّفه إن أمكن.</li>
-      <li><strong>أبقِه حيث يراه الموظفون.</strong> فالرمز الموجّه بعيدًا عن المنضدة أسهل ما يُغطّى.</li>
-      <li><strong>اكتب الوجهة نصًا:</strong> «ادفع على bluefig.example» تُفشل الملصق المستبدل بسطر واحد.</li>
-      <li><strong>افحصه يوميًا.</strong> عشر ثوانٍ عند الافتتاح، خصوصًا في كل ما يتعلق بالمال.</li>
-      <li><strong>لا تطبع رمزًا يطلب من العملاء كلمة مرور.</strong> فهو يدرّبهم على الفعل الخطر.</li>
-    </ul>
-
-    <h2 id="inspect">افحص رمزًا دون مسحه</h2>
-    <p>يفكّ تطبيق مسح أو القارئ في هذا الموقع الرمز ويعرض النص، فتفحص منشورًا مشبوهًا دون فتح شيء. صوّر الرمز، وارفع الصورة إلى <a href="/?lang=ar#reader">القارئ</a>، واقرأ النتيجة قبل أن تقرر. وعلى الهاتف، الضغط المطول على رمز في صورة يعرض قراءته أيضًا، وترى العنوان عادةً قبل التأكيد.</p>
     <h2 id="email-ar">رموز في البريد والرسائل</h2>
-    <p>الرمز في رسالة بريد غير متوقعة يستحق شكًا أكبر من الرمز على جدار متجر. فالمتجر معروف ومكانه معروف، أما المرسل فقد يكون أي أحد. والقاعدة العملية: لا تمسح رمزًا أرسلته جهة تدّعي أنها بنكك أو شركة توصيل. ادخل إلى حسابك بالطريقة المعتادة، أو اتصل بالرقم المطبوع على بطاقتك، لا بالرقم الموجود في الرسالة.</p>
+    <p>الرمز في رسال٩ بريد غير م٪وقعة يستحق شكًا أكبر من الرمز على جدار متجر. فالمتجر معروف ومكانه معروف، أما المرصل فاللر يكون أي أحد. والقاعدة العملية: لا تمسح رمزًا أرسلته جهة تدّعي أنها بنكك أو شركة توصيل. ادخل إلى حسابك بالطريقة المعتادة، أو اتصل بالرقم المطبوع على بطاقتك، لا بالرقم الموجود في الرسالة.</p>
     <p>وكذلك الحال في رسائل واتساب من أرقام مجهولة تحمل رمزًا وعبارة «امسح للتحقق». فلا يوجد تحقق يحتاج رمزًا من مرسل غريب، وأي صفحة تطلب كلمة مرور بعد المسح هي الفخ نفسه.</p>
-    <p>وإن كان الرمز على طاولة مطعم أو منضدة مقهى، فانظر إليه قبل المسح: ملصق جديد فوق ملصق قديم، أو ملصق بزوايا مرتفعة، علامة كافية للتوقف. واسأل الموظف عند أي شك في الدفع، فالسؤال يكلّف ثانيتين، والثقة التي تعود إلى الزبون تستحق أكثر من ذلك بكثير.</p>
+    <p>وإن كان الرمز على طاولة مطعم أو منضدة مقهى، فانظر إليه قبل المسح: ملصق جديد فوق ملصق قديم، أو ملصق بزوايا مرتفعة، علامة كافية للتوقف. واسئل�الموظف عند أي شك في الدفع، فالساقل يكلّف ثانيتين، والثقة التي تعود إلى الزبون تستحق أكثر من ذلك بكثير.</p>
 """,
             "faq": [
                 ("هل يمكن أن ينقل رمز QR فيروسًا إلى هاتفي؟",
                  "لا بنفسه. قد يفتح صفحة تنزيل أو موقعًا خبيثًا، لكن يبقى شيء يجب تثبيته أو كلمة مرور تُدخل. وإبقاء نظام الهاتف محدّثًا يزيل معظم الخطر المتبقي."),
                 ("هل رموز العلامات الكبيرة آمنة؟",
                  "غالبًا، لكن تحقق من العنوان على أي حال. فالمهاجمون يطبعون منشورات مزيّفة مقنعة بهوية تبدو حقيقية، والملصق على ملصق أصلي يبدو أصليًا أيضًا."),
-                ("ماذا أفعل بشأن رمز مشبوه في مكان عام؟",
+                ("ماذا أفعل بشأن رمز مشبوه في مكان عامد",
                  "لا تمسحه. أخبر المتجر أو المكان، لأن الملصق فوق رمزهم مشكلتهم هم لإزالته، وصوّره إن أردت الإبلاغ عنه."),
             ],
         },
