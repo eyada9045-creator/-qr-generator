@@ -31,7 +31,8 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "easyqr"
 DATA = ROOT / ".tools" / "generator_data"
-BASE = "https://easyqr-73ydnd.freebuff.site"
+sys.path.insert(0, str(ROOT))
+from build_site import SITE_ORIGIN as BASE  # the site URL is defined once, there
 TODAY = datetime.date.today().isoformat()
 
 ICON = ("<link rel=\"icon\" href=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' "
