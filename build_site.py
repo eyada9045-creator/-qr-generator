@@ -98,7 +98,7 @@ def apply_origin(text: str) -> str:
 # the hand-written pages and the ~80 generated ones in step; pages that already
 # carry the container id are skipped, so a rebuild never adds it twice.
 # ---------------------------------------------------------------------------
-GOOGLE_TAG_ID = "GTM-KVRGKT83"
+GOOGLE_TAG_ID = "GTM-T366WPH3"
 GOOGLE_TAG = (
     '<script async src="https://www.googletagmanager.com/gtm.js?id='
     + GOOGLE_TAG_ID
