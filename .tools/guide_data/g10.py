@@ -11,8 +11,8 @@ GUIDES = [
         "cta_ar": "افتح قارئ رموز QR",
         "read": 6,
         "qr": {
-            "text": "https://easyqr-73ydnd.freebuff.site/",
-            "text_ar": "https://easyqr-73ydnd.freebuff.site/?lang=ar",
+            "text": "https://qr-generator-5ti.pages.dev/",
+            "text_ar": "https://qr-generator-5ti.pages.dev/?lang=ar",
             "alt_en": "A QR code to practise scanning with",
             "alt_ar": "رمز QR للتدرب على مسحه",
             "cap_en": ("<strong>Practise on this one.</strong> Open the camera on a second phone and "
