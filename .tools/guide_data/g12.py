@@ -11,8 +11,8 @@ GUIDES = [
         "cta_ar": "أنشئ رمزًا للطباعة",
         "read": 8,
         "qr": {
-            "text": "https://easyqr-73ydnd.freebuff.site/guides/printed-qr-code-size-contrast-quiet-zone",
-            "text_ar": "https://easyqr-73ydnd.freebuff.site/ar/guides/printed-qr-code-size-contrast-quiet-zone",
+            "text": "https://qr-generator-5ti.pages.dev/guides/printed-qr-code-size-contrast-quiet-zone",
+            "text_ar": "https://qr-generator-5ti.pages.dev/ar/guides/printed-qr-code-size-contrast-quiet-zone",
             "alt_en": "A QR code used to show correct size, contrast and quiet zone",
             "alt_ar": "رمز QR لبيان الحجم والتباين والهامش الصحيح",
             "cap_en": ("<strong>A well-behaved code.</strong> Dark on white, square modules, and a "
