@@ -92,6 +92,38 @@ def apply_origin(text: str) -> str:
     return SELF_HOST.sub(swap, text)
 
 
+# ---------------------------------------------------------------------------
+# Google tag. This is the snippet Google supplies, inserted verbatim as the
+# first thing inside <head> on every page. One central insertion point keeps
+# the hand-written pages and the ~80 generated ones in step; pages that already
+# carry the container id are skipped, so a rebuild never adds it twice.
+# ---------------------------------------------------------------------------
+GOOGLE_TAG_ID = "GTM-KVRGKT83"
+GOOGLE_TAG = (
+    '<script async src="https://www.googletagmanager.com/gtm.js?id='
+    + GOOGLE_TAG_ID
+    + '"></script>\n'
+    "<script>\n"
+    "  window.dataLayer = window.dataLayer || [];\n"
+    "  function gtag(){dataLayer.push(arguments);}\n"
+    "  gtag('js', new Date());\n"
+    "</script>"
+)
+HEAD = re.compile(r"<head[^>]*>", re.I)
+
+
+def add_google_tag(page: pathlib.Path) -> bool:
+    """Insert the Google tag as the first element after <head>."""
+    text = page.read_text(encoding="utf-8")
+    if GOOGLE_TAG_ID in text:
+        return False
+    updated, found = HEAD.subn(lambda m: m.group(0) + "\n" + GOOGLE_TAG, text, count=1)
+    if not found:
+        return False
+    page.write_text(updated, encoding="utf-8")
+    return True
+
+
 FOOTER_NAV = re.compile(r'<nav class="footer-nav"[^>]*>.*?</nav>', re.S)
 TERMS = {
     "en": ("Terms of Service", "/terms"),
@@ -193,6 +225,10 @@ def main() -> None:
         # Defer every script so HTML parsing and first paint are not blocked.
         text = re.sub(r"<script src=", '<script defer src=', text)
         page.write_text(text, encoding="utf-8")
+
+    # 3a. The Google tag goes on every page, right after <head>.
+    tagged = sum(1 for page in html_files if add_google_tag(page))
+    print(f"  google tag added to {tagged} pages")
 
     # 3b. Every footer links to the Terms of Service. Adding it here, rather
     #     than in 80-odd page templates, keeps the hand-written pages and the
