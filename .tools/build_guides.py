@@ -34,7 +34,8 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "easyqr"
 DATA = ROOT / ".tools" / "guide_data"
-BASE = "https://easyqr-73ydnd.freebuff.site"
+sys.path.insert(0, str(ROOT))
+from build_site import SITE_ORIGIN as BASE  # the site URL is defined once, there
 PUBLISHED = "2026-11-25"
 DATE_EN = "25 November 2026"
 DATE_AR = "25 نوفمبر 2026"
