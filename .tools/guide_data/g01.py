@@ -76,7 +76,7 @@ GUIDES = [
 
     <h2 id="later">When the link has to change</h2>
     <p>A code made here is static: the address lives inside the picture. If the page moves, the printed code keeps pointing at the old address, and the only fix is a new print.</p>
-    <p>If the destination will change &mdash; a seasonal menu, a campaign page &mdash; point the code at a short link you own, such as <code>yourdomain.com/qr-menu</code>, and change where that redirect goes. One printed code, one editable target: the honest version of what paid services sell as a \"dynamic\" code.</p>
+    <p>If the destination will change &mdash; a seasonal menu, a campaign page &mdash; point the code at a short link you own, such as <code>yourdomain.com/qr-menu</code>, and change where that redirect goes. One printed code, one editable target: the honest version of what paid services sell as a "dynamic" code.</p>
 """,
             "faq": [
                 ("Can I test a code without a phone?",
