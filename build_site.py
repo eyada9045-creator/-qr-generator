@@ -92,6 +92,46 @@ def apply_origin(text: str) -> str:
     return SELF_HOST.sub(swap, text)
 
 
+FOOTER_NAV = re.compile(r'<nav class="footer-nav"[^>]*>.*?</nav>', re.S)
+TERMS = {
+    "en": ("Terms of Service", "/terms"),
+    "ar": ("شروط الخدمة", "/ar/terms"),
+}
+
+
+def add_terms_link(page: pathlib.Path) -> bool:
+    """Insert the Terms of Service link into a page's footer navigation."""
+    relative = page.relative_to(OUT).as_posix()
+    label, href = TERMS["ar" if relative.startswith("ar/") else "en"]
+    text = page.read_text(encoding="utf-8")
+
+    def patch(match: re.Match) -> str:
+        nav = match.group(0)
+        if f'href="{href}"' in nav:
+            return nav
+        if "data-lang-block" in nav:
+            # The 404 page shows both languages from one file.
+            link = (f'<a href="/terms" data-lang-block="en">{TERMS["en"][0]}</a>\n'
+                    f'      <a href="/terms" data-lang-block="ar" hidden>{TERMS["ar"][0]}</a>')
+        else:
+            link = f'<a href="{href}" id="footer-terms">{label}</a>'
+        anchor = nav.find("data-cookie-settings")
+        if anchor != -1:
+            start = nav.rfind("\n", 0, anchor) + 1
+            lead = nav[start:anchor]
+            indent = lead[:len(lead) - len(lead.lstrip())] or "      "
+        else:
+            start = nav.rfind("</nav>")
+            indent = "      "
+        return nav[:start] + indent + link + "\n" + nav[start:]
+
+    updated = FOOTER_NAV.sub(patch, text, count=1)
+    if updated == text:
+        return False
+    page.write_text(updated, encoding="utf-8")
+    return True
+
+
 def hashed(name: str, text: str) -> str:
     stem, dot, ext = name.rpartition(".")
     digest = hashlib.sha256(text.encode("utf-8")).hexdigest()[:8]
@@ -153,6 +193,13 @@ def main() -> None:
         # Defer every script so HTML parsing and first paint are not blocked.
         text = re.sub(r"<script src=", '<script defer src=', text)
         page.write_text(text, encoding="utf-8")
+
+    # 3b. Every footer links to the Terms of Service. Adding it here, rather
+    #     than in 80-odd page templates, keeps the hand-written pages and the
+    #     generated ones in step; pages that already carry the link are left
+    #     alone.
+    added = sum(1 for page in html_files if add_terms_link(page))
+    print(f"  terms link added to {added} pages")
 
     # 4. Optionally point every absolute URL at the origin this copy is served
     #    from, so a migration needs no source edits.
