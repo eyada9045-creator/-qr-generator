@@ -1,0 +1,63 @@
+name: Add Google Search Console verification tag
+
+# One-shot helper: inserts the Search Console verification meta tag into the
+# English homepage, checks the resulting file hash, commits, then deletes this
+# workflow so it can never run again.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  add-tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Insert the verification meta tag once
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib
+          import pathlib
+          import sys
+
+          expected = "995f6ce692466b0b3dcba773c7be6c8047e6948cb43481a0a4c3b3ecc82fc582"
+          tag = '<meta name="google-site-verification" content="HWdgNL0jjASFAlMKYxsyuP8raM5-BViZSgxO8cwlQZk" />'
+          page = pathlib.Path("easyqr/index.html")
+          text = page.read_text(encoding="utf-8")
+
+          if tag in text:
+              print("tag already present; nothing to do")
+              sys.exit(0)
+
+          anchor = '<meta name="theme-color" content="#0f766e">\n'
+          if anchor not in text:
+              sys.exit("could not find the theme-color meta tag to anchor to")
+
+          text = text.replace(anchor, anchor + tag + "\n", 1)
+          page.write_text(text, encoding="utf-8")
+
+          digest = hashlib.sha256(page.read_bytes()).hexdigest()
+          print("sha256:", digest)
+          if digest != expected:
+              sys.exit("unexpected file hash; refusing to commit")
+          PY
+
+          if git diff --quiet -- easyqr/index.html; then
+            echo "no change to commit"
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q .github/workflows/add-gsc-verification.yml
+          git add easyqr/index.html
+          git commit -q -m "$(printf 'Add the Google Search Console verification tag to the homepage')"
+          git push origin HEAD:main
