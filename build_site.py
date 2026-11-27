@@ -10,9 +10,14 @@ which is what gets deployed (see easyqr.json):
   * HTML references are rewritten to the hashed names and scripts are
     deferred so the parser is never blocked.
 
-Optional: set SITE_ORIGIN to rewrite the absolute canonical/Open Graph/sitemap
-origin at build time (used when hosting somewhere other than the original
-domain), e.g. SITE_ORIGIN=https://example.pages.dev python3 build_site.py
+The site URL is defined once, in DEFAULT_ORIGIN below. Every absolute
+reference (canonical, hreflang, og:url, og:image, JSON-LD "url", sitemap,
+robots.txt) is written from it at build time, so moving to a new domain or a
+custom one is a one-line change. Any *.pages.dev or *.freebuff.site URL left in
+the source is treated as an old address of this site and rewritten.
+
+Optional: set SITE_ORIGIN to build for a different origin without editing the
+file, e.g. SITE_ORIGIN=https://preview.pages.dev python3 build_site.py
 
 Run: python3 build_site.py
 Needs: node + esbuild (the pinned devDependency if node_modules exists,
@@ -30,10 +35,17 @@ ROOT = pathlib.Path(__file__).parent
 SRC = ROOT / "easyqr"
 OUT = ROOT / "easyqr-dist"
 
-# Absolute origin baked into the pages (canonical, og:url, JSON-LD, sitemap).
-LIVE_ORIGIN = "https://easyqr-73ydnd.freebuff.site"
-LIVE_HOST = LIVE_ORIGIN.split("://", 1)[1]
-SITE_ORIGIN = os.environ.get("SITE_ORIGIN", "").strip().rstrip("/")
+# ---------------------------------------------------------------------------
+# The site URL lives here and nowhere else. Change this line when the domain
+# changes (custom domain, new project name); everything else follows.
+DEFAULT_ORIGIN = "https://qr-generator-5ti.pages.dev"
+# ---------------------------------------------------------------------------
+SITE_ORIGIN = (os.environ.get("SITE_ORIGIN") or DEFAULT_ORIGIN).strip().rstrip("/")
+
+# Hosts that can only ever be an address this site used to live at. Matched
+# with or without a scheme, because guides also print the bare host in prose
+# ("read the address bar: it should say example.pages.dev/privacy").
+SELF_HOST = re.compile(r"(?:https?://)?(?:[\w-]+\.)*(?:pages\.dev|freebuff\.site)")
 
 # Prefer the locally installed esbuild so builds work offline and in CI;
 # fall back to npx for a machine that has only node.
@@ -67,11 +79,17 @@ def minify(path: pathlib.Path) -> str:
 
 
 def apply_origin(text: str) -> str:
-    """Point absolute references at SITE_ORIGIN when one is set."""
+    """Point every absolute reference at SITE_ORIGIN."""
     if not SITE_ORIGIN:
         return text
-    host = SITE_ORIGIN.split("://", 1)[-1]
-    return text.replace(LIVE_ORIGIN, SITE_ORIGIN).replace(LIVE_HOST, host)
+    own_host = SITE_ORIGIN.split("://", 1)[-1]
+
+    def swap(match: re.Match) -> str:
+        # Keep prose addresses bare ("it should say host/privacy") and give
+        # real links the full origin.
+        return SITE_ORIGIN if match.group(0).startswith("http") else own_host
+
+    return SELF_HOST.sub(swap, text)
 
 
 def hashed(name: str, text: str) -> str:
@@ -144,7 +162,7 @@ def main() -> None:
             if not path.is_file() or path.suffix not in (".html", ".xml", ".txt", ".js", ".json"):
                 continue
             original = path.read_text(encoding="utf-8")
-            if LIVE_HOST not in original:
+            if not SELF_HOST.search(original):
                 continue
             path.write_text(apply_origin(original), encoding="utf-8")
             rewritten += 1

@@ -1,7 +1,7 @@
 # robots.txt for QR Generator
-# https://easyqr-73ydnd.freebuff.site
+# https://qr-generator-5ti.pages.dev
 
 User-agent: *
 Allow: /
 
-Sitemap: https://easyqr-73ydnd.freebuff.site/sitemap.xml
+Sitemap: https://qr-generator-5ti.pages.dev/sitemap.xml
