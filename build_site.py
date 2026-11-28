@@ -93,31 +93,39 @@ def apply_origin(text: str) -> str:
 
 
 # ---------------------------------------------------------------------------
-# Google tag. This is the snippet Google supplies, inserted verbatim as the
-# first thing inside <head> on every page. One central insertion point keeps
-# the hand-written pages and the ~80 generated ones in step; pages that already
-# carry the container id are skipped, so a rebuild never adds it twice.
+# Consent Mode v2 defaults. Nothing from Google is loaded here: the page only
+# declares every non-essential category as denied and takes over the dataLayer
+# stub, so no Google script can measure or set a cookie before the visitor
+# chooses. js/cookie.js loads the container after an accepted choice and is the
+# only place the container id is used. One central insertion point keeps the
+# hand-written pages and the ~80 generated ones in step; pages that already
+# carry the marker are skipped, so a rebuild never adds it twice.
 # ---------------------------------------------------------------------------
-GOOGLE_TAG_ID = "GTM-T366WPH3"
-GOOGLE_TAG = (
-    '<script async src="https://www.googletagmanager.com/gtm.js?id='
-    + GOOGLE_TAG_ID
-    + '"></script>\n'
-    "<script>\n"
+CONSENT_MARKER = 'id="qrgen-consent-default"'
+CONSENT_DEFAULTS = (
+    '<script id="qrgen-consent-default">\n'
     "  window.dataLayer = window.dataLayer || [];\n"
-    "  function gtag(){dataLayer.push(arguments);}\n"
-    "  gtag('js', new Date());\n"
+    "  window.gtag = window.gtag || function(){dataLayer.push(arguments);};\n"
+    "  gtag('consent', 'default', {\n"
+    "    ad_storage: 'denied',\n"
+    "    ad_user_data: 'denied',\n"
+    "    ad_personalization: 'denied',\n"
+    "    analytics_storage: 'denied',\n"
+    "    functionality_storage: 'granted',\n"
+    "    security_storage: 'granted'\n"
+    "  });\n"
+    "  window.qrgenConsentDefaults = true;\n"
     "</script>"
 )
 HEAD = re.compile(r"<head[^>]*>", re.I)
 
 
-def add_google_tag(page: pathlib.Path) -> bool:
-    """Insert the Google tag as the first element after <head>."""
+def add_consent_default(page: pathlib.Path) -> bool:
+    """Declare the denied Consent Mode v2 defaults as the first thing in <head>."""
     text = page.read_text(encoding="utf-8")
-    if GOOGLE_TAG_ID in text:
+    if CONSENT_MARKER in text:
         return False
-    updated, found = HEAD.subn(lambda m: m.group(0) + "\n" + GOOGLE_TAG, text, count=1)
+    updated, found = HEAD.subn(lambda m: m.group(0) + "\n" + CONSENT_DEFAULTS, text, count=1)
     if not found:
         return False
     page.write_text(updated, encoding="utf-8")
@@ -226,9 +234,10 @@ def main() -> None:
         text = re.sub(r"<script src=", '<script defer src=', text)
         page.write_text(text, encoding="utf-8")
 
-    # 3a. The Google tag goes on every page, right after <head>.
-    tagged = sum(1 for page in html_files if add_google_tag(page))
-    print(f"  google tag added to {tagged} pages")
+    # 3a. Consent Mode v2 defaults go on every page, right after <head>. The
+    #     container itself is only loaded by js/cookie.js, after acceptance.
+    tagged = sum(1 for page in html_files if add_consent_default(page))
+    print(f"  consent defaults added to {tagged} pages")
 
     # 3b. Every footer links to the Terms of Service. Adding it here, rather
     #     than in 80-odd page templates, keeps the hand-written pages and the
