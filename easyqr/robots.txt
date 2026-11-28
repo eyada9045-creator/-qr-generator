@@ -5,5 +5,3 @@ User-agent: *
 Allow: /
 
 Sitemap: https://qr-generator-5ti.pages.dev/sitemap.xml
-
-# deploy-probe-2026-11-28
