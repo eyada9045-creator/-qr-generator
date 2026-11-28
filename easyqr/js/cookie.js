@@ -10,6 +10,7 @@
   var KEY = 'qrgen-cookie-choice';
   var GTM_ID = 'GTM-T366WPH3';
   var gtmLoaded = false;
+  var jsCommandSent = false;
   var TEXT = {
     en: {
       body: 'QR Generator is free and may show ads. If ads are shown, Google and its partners may use cookies to show and personalise them based on your visits. We also use Google Tag Manager, which may load Google analytics or advertising services that use cookies to measure traffic. Your QR content never leaves your browser.',
@@ -89,6 +90,13 @@
     if (gtmLoaded) { return; }
     gtmLoaded = true;
     if (document.querySelector('script[data-qrgen-gtm]')) { return; }
+    // The container's GA4 tag reads the queue when it starts. The consent
+    // state has to be settled and the gtag "js" command present by then, or
+    // the configuration runs without sending its first page_view.
+    if (!jsCommandSent) {
+      jsCommandSent = true;
+      window.gtag('js', new Date());
+    }
     var script = document.createElement('script');
     script.async = true;
     script.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID;
