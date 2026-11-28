@@ -1,12 +1,15 @@
 // Cookie notice and consent choice for QR Generator.
 // The QR tools set no cookies and upload nothing. The visitor's answer is kept
-// in local storage so Google Consent Mode can honour it for the Google services
-// loaded through Google Tag Manager (see the page head). This file only records
-// the answer and never loads a tag itself.
+// in local storage so Google Consent Mode can honour it, and this file is the
+// only place the Google Tag Manager container is loaded: it is fetched after an
+// accepted choice (or on load for a visitor who already accepted), never before.
+// See the Consent Mode defaults in each page head.
 (function () {
   'use strict';
 
   var KEY = 'qrgen-cookie-choice';
+  var GTM_ID = 'GTM-T366WPH3';
+  var gtmLoaded = false;
   var TEXT = {
     en: {
       body: 'QR Generator is free and may show ads. If ads are shown, Google and its partners may use cookies to show and personalise them based on your visits. We also use Google Tag Manager, which may load Google analytics or advertising services that use cookies to measure traffic. Your QR content never leaves your browser.',
@@ -48,9 +51,26 @@
     try { window.localStorage.setItem(KEY, value); } catch (error) { /* ignore */ }
   }
 
-  /* Google Consent Mode: every category stays denied until the visitor accepts. */
+  /* Google Consent Mode v2. The page head already declares these defaults
+     before any Google script could run; this is the fallback for a page built
+     without that snippet. Every category stays denied until the visitor
+     accepts. granted for functionality and security only covers storage the
+     site itself needs (the saved answer, the language choice). */
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+
+  function ensureDefaults() {
+    if (window.qrgenConsentDefaults) { return; }
+    window.qrgenConsentDefaults = true;
+    window.gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      functionality_storage: 'granted',
+      security_storage: 'granted'
+    });
+  }
 
   function applyConsent(granted) {
     window.gtag('consent', 'update', {
@@ -61,6 +81,21 @@
     });
   }
 
+  /* Basic Consent Mode: nothing is requested from Google until this runs, and
+     it runs only after acceptance. The flag and the data attribute both guard
+     against a second container being injected if the visitor changes their
+     mind more than once in the same page. */
+  function loadGtm() {
+    if (gtmLoaded) { return; }
+    gtmLoaded = true;
+    if (document.querySelector('script[data-qrgen-gtm]')) { return; }
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID;
+    script.setAttribute('data-qrgen-gtm', '');
+    document.head.appendChild(script);
+  }
+
   function hide() {
     if (banner) { banner.hidden = true; }
     document.body.classList.remove('has-cookie-bar');
@@ -69,6 +104,7 @@
   function choose(value) {
     write(value);
     applyConsent(value === 'accepted');
+    if (value === 'accepted') { loadGtm(); }
     hide();
   }
 
@@ -118,16 +154,14 @@
 
   function init() {
     syncTermsLabel();
+    ensureDefaults();
     var saved = read();
     if (saved) {
       applyConsent(saved === 'accepted');
+      // A returning visitor who already accepted gets the container once, at
+      // page initialisation, without being asked again.
+      if (saved === 'accepted') { loadGtm(); }
     } else {
-      window.gtag('consent', 'default', {
-        ad_storage: 'denied',
-        ad_user_data: 'denied',
-        ad_personalization: 'denied',
-        analytics_storage: 'denied'
-      });
       show();
     }
 
