@@ -1,13 +1,18 @@
 {
-  "name": "qr-generator",
-  "private": true,
+  "name": "qr-generator-site",
   "version": "1.0.0",
-  "description": "Bilingual QR code generator built as static pages",
+  "private": true,
+  "description": "Bilingual (English/Arabic) static QR code generator site: 20 generators, QR reader, PNG/SVG/PDF export.",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "build": "python3 .tools/build_guides.py && python3 .tools/build_generators.py && python3 tools/build_new_tools.py && python3 build_site.py",
-    "start": "python3 -m http.server 3000 --directory easyqr-dist"
+    "build:site": "python3 build_site.py",
+    "serve": "python3 -m http.server 8080 --directory easyqr-dist"
   },
   "devDependencies": {
-    "esbuild": "^0.24.0"
+    "esbuild": "0.25.0"
   }
 }
