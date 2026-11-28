@@ -1,0 +1,44 @@
+name: Design pass
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - '.github/workflows/design-pass.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply the design edits
+        run: |
+          python3 - <<'PY'
+          import pathlib
+
+          p = pathlib.Path('easyqr/css/styles.css'); s = p.read_text(encoding='utf-8')
+          start = s.index('/* ---------- design tokens')
+          end = s.index('* { box-sizing: border-box; }')
+          DARK = """    --primary: #2DD4BF;
+              --primary-dark: #5EEAD4;
+              --on-primary: #062A26;
+              --text: #E8F1EF;
+              --muted: #A9BAB7;
+              --border: #24403B;
+              --background: #0A1211;
+              --surface: #101B1A;
+              --surface-2: #16241F;
+              --accent: #1B3A34;
+              --header-bg: rgba(10, 18, 17, .92);
+              --danger: #FF9B91;
+              --danger-soft: #2A1716;
+              --danger-line: #5C2A26;
+              --ok: #6EE7A8;
+              --warning: #FCD34D;
+              --shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 14px 30px -18px rgba(0, 0, 0, .7);
+              --shadow-lift: 0 2px 6px rgba(0, 0, 0, .5), 0 20px 40px -22px rgba(0, 0, 0, .8);"""
+          PY
+          echo placeholder
