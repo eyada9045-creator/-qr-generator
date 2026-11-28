@@ -28,11 +28,18 @@
   ];
 
   var PRESETS = [
-    { id: 'blue', label: 'Classic blue', fg: '#1a73e8', bg: '#ffffff' },
+    { id: 'teal', label: 'Teal', fg: '#0f766e', bg: '#ffffff' },
     { id: 'ink', label: 'Ink', fg: '#111827', bg: '#ffffff' },
+    { id: 'blue', label: 'Classic blue', fg: '#1a73e8', bg: '#ffffff' },
+    { id: 'navy', label: 'Navy', fg: '#0b2447', bg: '#ffffff' },
     { id: 'forest', label: 'Forest', fg: '#1b5e20', bg: '#ffffff' },
+    { id: 'olive', label: 'Olive', fg: '#3f6212', bg: '#ffffff' },
     { id: 'plum', label: 'Plum', fg: '#6a1b9a', bg: '#ffffff' },
+    { id: 'wine', label: 'Wine', fg: '#8e1b3a', bg: '#ffffff' },
+    { id: 'slate', label: 'Slate', fg: '#334155', bg: '#ffffff' },
+    { id: 'sand', label: 'Sand', fg: '#57534e', bg: '#fdf8ef' },
     { id: 'sunset', label: 'Sunset', fg: '#b3261e', bg: '#fff7ed' },
+    { id: 'amber', label: 'Amber', fg: '#92400e', bg: '#fffbeb' },
     { id: 'night', label: 'Night', fg: '#ffffff', bg: '#111827' }
   ];
 

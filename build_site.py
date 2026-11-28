@@ -132,7 +132,60 @@ def add_consent_default(page: pathlib.Path) -> bool:
     return True
 
 
-FOOTER_NAV = re.compile(r'<nav class="footer-nav"[^>]*>.*?</nav>', re.S)
+# ---------------------------------------------------------------------------
+# Presentation extras, added here so the hand-written pages and the generated
+# ones cannot drift apart:
+#   * the saved light/dark choice is applied before the first paint, so a dark
+#     page never flashes white (the toggle itself ships in js/theme.js);
+#   * every page declares the same icon set and apple-touch-icon;
+#   * og:image points at the social preview for the page own language.
+# ---------------------------------------------------------------------------
+THEME_MARKER = 'id="qrgen-theme-init"'
+THEME_INIT = (
+    '<script id="qrgen-theme-init">\n'
+    "  try { var t = localStorage.getItem('qrgen-theme');\n"
+    "    if (t === 'dark' || t === 'light') { document.documentElement.setAttribute('data-theme', t); } } catch (e) {}\n"
+    '</script>'
+)
+
+ICONS = (
+    '<link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">\n'
+    '<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">\n'
+    '<link rel="icon" type="image/png" sizes="16x16" href="/img/favicon-16.png">\n'
+    '<link rel="icon" href="/img/favicon.ico" sizes="any">\n'
+)
+ICON_MARKER = 'href="/img/apple-touch-icon.png"'
+
+OG_IMAGE = re.compile('(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*(")', re.I)
+
+
+def add_head_extras(page: pathlib.Path, script_href: str) -> bool:
+    """Theme bootstrap, toggle script, icons and the language og:image."""
+    text = page.read_text(encoding="utf-8")
+    original = text
+    arabic = page.relative_to(OUT).as_posix().startswith("ar/")
+
+    if THEME_MARKER not in text:
+        text, found = HEAD.subn(lambda m: m.group(0) + "\n" + THEME_INIT, text, count=1)
+        if not found:
+            return False
+
+    if "js/theme" not in text:
+        text = text.replace("</head>", f'<script defer src="{script_href}"></script>\n</head>', 1)
+
+    if ICON_MARKER not in text:
+        text = text.replace("</head>", ICONS + "</head>", 1)
+
+    og_url = SITE_ORIGIN + ("/img/og-ar.png" if arabic else "/img/og-en.png")
+    text = OG_IMAGE.sub(lambda m: m.group(1) + og_url + m.group(2), text)
+
+    if text == original:
+        return False
+    page.write_text(text, encoding="utf-8")
+    return True
+
+
+FOOTER_NAVr'<nav class="footer-nav"[^>]*>.*?</nav>', re.S)
 TERMS = {
     "en": ("Terms of Service", "/terms"),
     "ar": ("شروط الخدمة", "/ar/terms"),
@@ -238,6 +291,12 @@ def main() -> None:
     #     container itself is only loaded by js/cookie.js, after acceptance.
     tagged = sum(1 for page in html_files if add_consent_default(page))
     print(f"  consent defaults added to {tagged} pages")
+
+    # 3a-bis. Theme bootstrap, toggle script, icons and og:image, all from here
+    #         so every page gets exactly the same head.
+    theme_href = "/" + assets["js/theme.js"]
+    extras = sum(1 for page in html_files if add_head_extras(page, theme_href))
+    print(f"  theme, icons and og:image added to {extras} pages")
 
     # 3b. Every footer links to the Terms of Service. Adding it here, rather
     #     than in 80-odd page templates, keeps the hand-written pages and the

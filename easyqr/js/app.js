@@ -26,6 +26,11 @@
       'hero.pill2': 'No signup',
       'hero.pill3': 'PNG · SVG · PDF',
       'hero.pill4': 'Runs offline',
+      'trust.free': 'Free',
+      'trust.signup': 'No signup',
+      'trust.watermark': 'No watermark',
+      'trust.browser': 'Works in your browser',
+      'trust.languages': 'English and Arabic',
       'hero.cta': 'Choose a generator',
       'hero.cta2': 'Read a QR code',
       'gen.title': '20 QR code generators',
@@ -53,11 +58,18 @@
       'corners.square': 'Square',
       'corners.rounded': 'Rounded',
       'corners.circle': 'Circle',
-      'preset.blue': 'Classic blue',
+      'preset.teal': 'Teal',
       'preset.ink': 'Ink',
+      'preset.blue': 'Classic blue',
+      'preset.navy': 'Navy',
       'preset.forest': 'Forest',
+      'preset.olive': 'Olive',
       'preset.plum': 'Plum',
+      'preset.wine': 'Wine',
+      'preset.slate': 'Slate',
+      'preset.sand': 'Sand',
       'preset.sunset': 'Sunset',
+      'preset.amber': 'Amber',
       'preset.night': 'Night',
       'lang.toArabic': 'Switch to Arabic',
       'lang.toEnglish': 'Switch to English',
@@ -170,6 +182,11 @@
       'hero.pill2': 'بدون تسجيل',
       'hero.pill3': 'PNG · SVG · PDF',
       'hero.pill4': 'يعمل دون إنترنت',
+      'trust.free': 'مجاني',
+      'trust.signup': 'بلا تسجيل',
+      'trust.watermark': 'بلا علامة مائية',
+      'trust.browser': 'يعمل في متصفحك',
+      'trust.languages': 'العربية والإنجليزية',
       'hero.cta': 'اختر المولّد',
       'hero.cta2': 'اقرأ رمز QR',
       'gen.title': '20 مولد باركود QR',
@@ -197,11 +214,18 @@
       'corners.square': 'مربعة',
       'corners.rounded': 'دائرية الحواف',
       'corners.circle': 'دائرية',
-      'preset.blue': 'أزرق كلاسيكي',
+      'preset.teal': 'تركوازي',
       'preset.ink': 'حبري',
+      'preset.blue': 'أزرق كلاسيكي',
+      'preset.navy': 'كحلي',
       'preset.forest': 'أخضر غامق',
+      'preset.olive': 'زيتوني',
       'preset.plum': 'برقوقي',
+      'preset.wine': 'نبيذي',
+      'preset.slate': 'رمادي مزرق',
+      'preset.sand': 'رملي',
       'preset.sunset': 'غروب',
+      'preset.amber': 'عنبري',
       'preset.night': 'ليلي',
       'lang.toArabic': 'التبديل إلى العربية',
       'lang.toEnglish': 'التبديل إلى الإنجليزية',
@@ -1442,7 +1466,9 @@
 
   function pngBlob() {
     var target = document.createElement('canvas');
-    var px = Math.max(1600, parseInt(style.size, 10) * 2 || 400);
+    // Exactly the size chosen in Export size: a square PNG at 400, 600 or
+    // 1000 px. Nothing is silently upscaled, so the download matches the label.
+    var px = parseInt(style.size, 10) || 400;
     var result = Core.render(target, px, currentContent(), options());
     if (!result.ok) { throw new Error('render failed'); }
     var dataUrl = target.toDataURL('image/png');
@@ -1460,7 +1486,9 @@
 
   downloadSvg.addEventListener('click', function () {
     runExport(downloadSvg, 'status.svg', function () {
-      var result = Core.toSVG(Math.max(1000, parseInt(style.size, 10) || 400), currentContent(), options());
+      // width, height and viewBox are all the chosen size, so the vector file
+      // opens at exactly the dimensions the dropdown promised.
+      var result = Core.toSVG(parseInt(style.size, 10) || 400, currentContent(), options());
       if (!result) { throw new Error('svg failed'); }
       Core.download(new Blob([result.svg], { type: 'image/svg+xml' }), 'qr-generator-' + active + '.svg');
     });
