@@ -185,7 +185,7 @@ def add_head_extras(page: pathlib.Path, script_href: str) -> bool:
     return True
 
 
-FOOTER_NAVr'<nav class="footer-nav"[^>]*>.*?</nav>', re.S)
+FOOTER_NAV = re.compile(r'<nav class="footer-nav"[^>]*>.*?</nav>', re.S)
 TERMS = {
     "en": ("Terms of Service", "/terms"),
     "ar": ("شروط الخدمة", "/ar/terms"),
