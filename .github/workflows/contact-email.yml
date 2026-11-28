@@ -1,0 +1,27 @@
+name: Update contact email
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - '.github/workflows/contact-email.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace the placeholder address
+        run: |
+          set -e
+          grep -rl 'hello@your-domain\.com' easyqr | xargs -r sed -i 's/hello@your-domain\.com/qr.generator.contact@gmail.com/g'
+          if git diff --quiet; then echo 'nothing to change'; exit 0; fi
+          git diff --stat
+          git config user.name 'eyada9045-creator'
+          git config user.email 'eyada9045@gmail.com'
+          git add -A easyqr
+          git commit -m 'Use the official contact email on the contact and privacy pages'
+          git push
