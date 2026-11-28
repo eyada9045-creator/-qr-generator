@@ -9,6 +9,7 @@
 
   var KEY = 'qrgen-cookie-choice';
   var GTM_ID = 'GTM-T366WPH3';
+  var GA4_ID = 'G-Y547D9XDH0';
   var gtmLoaded = false;
   var jsCommandSent = false;
   var TEXT = {
@@ -104,6 +105,16 @@
     document.head.appendChild(script);
   }
 
+  /* Once the container has been fetched it cannot be unloaded, so a withdrawn
+     choice has to be enforced from outside it: the denied consent update stops
+     new collection, and the documented per-measurement switch stops the hits the
+     container may already have queued (a scroll event can be in flight in the
+     moment the visitor clicks Decline). Nothing here claims to remove code that
+     is already running. */
+  function disableGa() {
+    try { window['ga-disable-' + GA4_ID] = true; } catch (error) { /* ignore */ }
+  }
+
   function hide() {
     if (banner) { banner.hidden = true; }
     document.body.classList.remove('has-cookie-bar');
@@ -112,7 +123,7 @@
   function choose(value) {
     write(value);
     applyConsent(value === 'accepted');
-    if (value === 'accepted') { loadGtm(); }
+    if (value === 'accepted') { loadGtm(); } else { disableGa(); }
     hide();
   }
 
@@ -168,7 +179,7 @@
       applyConsent(saved === 'accepted');
       // A returning visitor who already accepted gets the container once, at
       // page initialisation, without being asked again.
-      if (saved === 'accepted') { loadGtm(); }
+      if (saved === 'accepted') { loadGtm(); } else { disableGa(); }
     } else {
       show();
     }
