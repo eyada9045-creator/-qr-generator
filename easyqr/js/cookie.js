@@ -1,22 +1,23 @@
 // Cookie notice and consent choice for QR Generator.
 // The QR tools set no cookies and upload nothing. The visitor's answer is kept
-// in local storage so third-party advertising cookies (Google AdSense) can
-// honour it once ads are switched on. No ad or analytics script is loaded here.
+// in local storage so Google Consent Mode can honour it for the Google services
+// loaded through Google Tag Manager (see the page head). This file only records
+// the answer and never loads a tag itself.
 (function () {
   'use strict';
 
   var KEY = 'qrgen-cookie-choice';
   var TEXT = {
     en: {
-      body: 'QR Generator is free and may show ads. If ads are shown, Google and its partners may use cookies to show and personalise them based on your visits. Your QR content never leaves your browser.',
-      short: 'No ad cookies are set today. Your QR content stays in your browser.',
+      body: 'QR Generator is free and may show ads. If ads are shown, Google and its partners may use cookies to show and personalise them based on your visits. We also use Google Tag Manager, which may load Google analytics or advertising services that use cookies to measure traffic. Your QR content never leaves your browser.',
+      short: 'Google tags measure traffic only with your consent. QR content stays in your browser.',
       link: 'Privacy policy',
       accept: 'Accept',
       decline: 'Decline'
     },
     ar: {
-      body: '‏QR Generator مجاني وقد يعرض إعلانات. وإذا عُرضت إعلانات فقد تستخدم Google وشركاؤها ملفات تعريف الارتباط لعرضها وتخصيصها بناءً على زياراتك. محتوى رموزك لا يغادر متصفحك أبدًا.',
-      short: 'لا تُضبط ملفات ارتباط إعلانية اليوم. محتوى رموزك يبقى في متصفحك.',
+      body: '‏QR Generator مجاني وقد يعرض إعلانات. وإذا عُرضت إعلانات فقد تستخدم Google وشركاؤها ملفات تعريف الارتباط لعرضها وتخصيصها بناءً على زياراتك. ونستخدم أيضًا Google Tag Manager الذي قد يحمّل خدمات تحليلات أو إعلانات من Google تستخدم ملفات تعريف الارتباط لقياس الزيارات. محتوى رموزك لا يغادر متصفحك أبدًا.',
+      short: 'تستخدم وسوم Google ملفات الارتباط لقياس الزيارات بموافقتك فقط. محتوى رموزك يبقى في متصفحك.',
       link: 'سياسة الخصوصية',
       accept: 'موافق',
       decline: 'رفض'
