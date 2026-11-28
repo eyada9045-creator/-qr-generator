@@ -115,6 +115,30 @@
     try { window['ga-disable-' + GA4_ID] = true; } catch (error) { /* ignore */ }
   }
 
+  /* A cookie is only removed by a Set-Cookie carrying the same name, domain and
+     path it was written with, so every combination the Analytics tag may have
+     used is tried: the host, its parent domain, the root path and the current
+     one. Secure cookies can only be overwritten with the Secure attribute. */
+  function clearGaCookies() {
+    var names = ['_ga', '_ga_' + GA4_ID.replace(/^G-/, '')];
+    var host = window.location.hostname;
+    var labels = host.split('.');
+    var domains = ['', host, '.' + host];
+    if (labels.length > 2) { domains.push('.' + labels.slice(-2).join('.')); }
+    var paths = ['/', window.location.pathname];
+    var secure = window.location.protocol === 'https:' ? '; Secure' : '';
+    try {
+      for (var i = 0; i < names.length; i++) {
+        for (var d = 0; d < domains.length; d++) {
+          for (var t = 0; t < paths.length; t++) {
+            document.cookie = names[i] + '=; Max-Age=0; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=' +
+              paths[t] + (domains[d] ? '; domain=' + domains[d] : '') + '; SameSite=Lax' + secure;
+          }
+        }
+      }
+    } catch (error) { /* ignore */ }
+  }
+
   function hide() {
     if (banner) { banner.hidden = true; }
     document.body.classList.remove('has-cookie-bar');
@@ -123,7 +147,7 @@
   function choose(value) {
     write(value);
     applyConsent(value === 'accepted');
-    if (value === 'accepted') { loadGtm(); } else { disableGa(); }
+    if (value === 'accepted') { loadGtm(); } else { disableGa(); clearGaCookies(); }
     hide();
   }
 
