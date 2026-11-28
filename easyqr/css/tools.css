@@ -1,0 +1,35 @@
+/* Styles for the newer tool pages only, so the shared stylesheet stays small.
+   Loaded by the pages built in tools/build_new_tools.py. */
+.panel-body.one { grid-template-columns: 1fr; }
+.bulk-count { font-size: .9rem; color: var(--muted); margin-top: .3rem; }
+.bulk-count.is-warning { color: var(--warning); font-weight: 600; }
+.bulk-preview-card { margin-top: 1rem; }
+.bulk-preview-card h2 { font-size: 1.1rem; margin-bottom: .9rem; }
+.bulk-preview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
+.bulk-sample { margin: 0; min-width: 0; }
+.bulk-sample canvas {
+  width: 100%; height: auto; display: block;
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm);
+}
+.bulk-sample figcaption {
+  font-size: .75rem; color: var(--muted); margin-top: .35rem;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+@media (max-width: 560px) {
+  .bulk-preview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bulk-sample:nth-child(3) { display: none; }
+}
+/* Shared bits of the newer tool pages: numbered steps and inline link lists. */
+.guide-steps { counter-reset: step; list-style: none; padding: 0; display: grid; gap: .7rem; }
+.guide-steps li {
+  counter-increment: step; position: relative; padding-inline-start: 2.4rem;
+  color: var(--text); line-height: 1.6;
+}
+.guide-steps li::before {
+  content: counter(step); position: absolute; inset-inline-start: 0; inset-block-start: .1rem;
+  width: 1.7rem; height: 1.7rem; border-radius: 50%;
+  display: grid; place-items: center; font-size: .85rem; font-weight: 700;
+  color: var(--primary); background: var(--surface-2);
+}
+.related { list-style: none; padding: 0; display: grid; gap: .5rem; }
+.related a { color: var(--primary); font-weight: 600; }
