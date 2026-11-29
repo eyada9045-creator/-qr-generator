@@ -46,3 +46,22 @@
 @media (max-width: 560px) {
   .frame-preview { max-width: 260px; }
 }
+
+/* ---------------------------------------------------------------- print tool
+   The A4 preview is a tall page; the canvas is drawn at print resolution and
+   shown small, so the card keeps its proportions at every width. */
+.print-preview-wrap {
+  display: grid; place-items: center; padding: 1.2rem;
+  background: var(--bg); border-top: 1px solid var(--line);
+}
+.print-preview { width: 100%; max-width: 300px; height: auto; display: block; background: #fff; border-radius: 4px; box-shadow: 0 1px 4px rgba(15, 23, 42, .16); }
+.print-preview-card h2 { font-size: 1.1rem; }
+.print-fields { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; grid-column: 1 / -1; }
+.print-fields[hidden] { display: none; }
+@media (max-width: 560px) {
+  .print-fields { grid-template-columns: 1fr; }
+  .print-preview { max-width: 220px; }
+}
+
+/* The reader's paste shortcut, printed under the drop zone label. */
+.reader-paste-hint { display: block; margin-top: .2rem; font-size: .8rem; color: var(--muted); }
