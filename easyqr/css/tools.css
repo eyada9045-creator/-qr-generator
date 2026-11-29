@@ -33,3 +33,16 @@
 }
 .related { list-style: none; padding: 0; display: grid; gap: .5rem; }
 .related a { color: var(--primary); font-weight: 600; }
+
+/* ---------------------------------------------------------------- frame tool
+   The framed preview is a tall card; it is drawn at 1200 px and shown at the
+   column width, so the preview costs one canvas and no image requests. */
+.frame-preview-wrap {
+  display: grid; place-items: center; padding: 1.2rem;
+  background: var(--bg); border-top: 1px solid var(--line);
+}
+.frame-preview { width: 100%; max-width: 360px; height: auto; display: block; border-radius: var(--radius-sm); }
+.frame-preview-card h2 { font-size: 1.1rem; }
+@media (max-width: 560px) {
+  .frame-preview { max-width: 260px; }
+}
