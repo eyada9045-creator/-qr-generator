@@ -7,11 +7,15 @@ the <main> content, the head metadata and the scripts. That keeps navigation,
 design tokens and the consent logic identical to the rest of the site, with no
 duplicated markup to drift.
 
+The same run also writes the homepage cards for these tools and their sitemap
+entries, so adding a tool means adding one entry to PAGES and one to GUIDES.
+
 Run after the other builders and before build_site.py (which rewrites origins
 and hashes):
     python3 .tools/build_guides.py
     python3 .tools/build_generators.py
     python3 tools/build_new_tools.py
+    python3 tools/inline_tools_css.py
     python3 build_site.py
 """
 import datetime
@@ -101,6 +105,18 @@ def shell(lang, kind, slugs, title, desc, main, extra_head="", scripts=""):
     return head + "<main" + main + tail
 
 
+def crumbs_html(c):
+    return " / ".join('<a href="%s">%s</a>' % (href, html.escape(text)) for text, href in c["crumb"])
+
+
+def steps_html(steps):
+    return "".join("<li>%s</li>" % html.escape(step) for step in steps)
+
+
+def related_html(links):
+    return "".join('<li><a href="%s">%s</a></li>' % (href, html.escape(text)) for text, href in links)
+
+
 # ---------------------------------------------------------------- content
 
 BULK = {
@@ -169,6 +185,87 @@ BULK = {
     },
 }
 
+FRAME = {
+    "en": {
+        "slugs": {"en": "/framed-qr-code-generator", "ar": "/ar/framed-qr-code"},
+        "title": "QR Code with Frame and \"Scan Me\" Text - PNG and SVG",
+        "desc": ("Put your QR code in a frame with your own call to action, then download a print-ready PNG or a "
+                 "crisp SVG. Free, no signup, and the code keeps its quiet zone so it still scans."),
+        "h1": "QR code with a frame and a call to action",
+        "lede": ("Choose a frame, type the words you want under the code and download a PNG for printing or an "
+                 "SVG for a designer. The white border around the pattern is left alone, so the code still scans."),
+        "crumb": [("QR Generator", "/"), ("Generators", "/#generators")],
+        "head": "Design your code",
+        "sub": "Edit the text and the frame; the preview updates as you type.",
+        "content_label": "Link or text for the code",
+        "content_ph": "https://example.com/menu",
+        "content_hint": "A short address keeps the pattern simple and scans from further away.",
+        "cta_label": "Call-to-action text",
+        "cta_ph": "Scan me",
+        "cta_hint": "Keep it short: three or four words read well at arm's length.",
+        "style_label": "Frame style",
+        "styles": [("band", "Bar below the code"), ("top", "Bar above the code"),
+                   ("outline", "Thin outline"), ("split", "Split panel")],
+        "note": ("The frame is drawn around the code, never on top of it. That white margin is part of what a "
+                 "scanner reads, which is why a framed code still works where a decorated one fails."),
+        "download_png": "Download PNG",
+        "download_svg": "Download SVG",
+        "preview": "Preview",
+        "preview_alt": "Framed QR code preview with your call-to-action text",
+        "steps": [
+            "Paste the link or text the code should open.",
+            "Pick a frame and type your call to action, for example Scan me or امسحني.",
+            "Download the PNG for a home printer, or the SVG if a designer will scale it.",
+        ],
+        "steps_title": "Three steps",
+        "links_title": "Related tools",
+        "links": [("Same code without a frame", "/text-qr-code-generator"),
+                  ("How big a printed code should be", "/guides/printed-qr-code-size-contrast-quiet-zone"),
+                  ("Framed codes: guide", "/guides/framed-qr-code")],
+        "guide": ("How to frame a QR code without breaking it", "/guides/framed-qr-code"),
+        "script": '<script src="/js/frame.js"></script>',
+    },
+    "ar": {
+        "slugs": {"en": "/framed-qr-code-generator", "ar": "/ar/framed-qr-code"},
+        "title": "رمز QR بإطار ونص \"امسحني\" - PNG و SVG",
+        "desc": ("ضع رمز QR داخل إطار مع عبارة من اختيارك، ثم نزّل صورة PNG جاهزة للطباعة أو ملف SVG واضح. "
+                 "مجاني بلا تسجيل، ويحتفظ الرمز بالهامش الأبيض حوله فيبقى قابلًا للمسح."),
+        "h1": "رمز QR بإطار وعبارة دعوة للمسح",
+        "lede": ("اختر إطارًا واكتب العبارة التي تريدها أسفل الرمز، ثم نزّل PNG للطباعة أو SVG للمصمم. "
+                 "الهامش الأبيض حول النمط يبقى كما هو، لذلك يظل الرمز قابلًا للمسح."),
+        "crumb": [("مولد باركود QR", "/ar/"), ("المولدات", "/ar/#generators")],
+        "head": "صمّم رمزك",
+        "sub": "عدّل النص والإطار؛ تتحدث المعاينة أثناء الكتابة.",
+        "content_label": "الرابط أو النص داخل الرمز",
+        "content_ph": "https://example.com/menu",
+        "content_hint": "العنوان القصير يبسّط النمط ويُمسح من مسافة أبعد.",
+        "cta_label": "عبارة الدعوة للمسح",
+        "cta_ph": "امسحني",
+        "cta_hint": "اجعلها قصيرة: ثلاث أو أربع كلمات تُقرأ جيدًا من مسافة قريبة.",
+        "style_label": "نمط الإطار",
+        "styles": [("band", "شريط أسفل الرمز"), ("top", "شريط أعلى الرمز"),
+                   ("outline", "إطار رفيع"), ("split", "لوحة مقسومة")],
+        "note": ("يُرسم الإطار حول الرمز ولا يُرسم فوقه أبدًا. ذلك الهامش الأبيض جزء مما يقرأه الماسح، ولهذا "
+                 "يعمل الرمز المؤطر حيث يفشل الرمز المزخرف."),
+        "download_png": "تنزيل PNG",
+        "download_svg": "تنزيل SVG",
+        "preview": "المعاينة",
+        "preview_alt": "معاينة رمز QR مؤطر مع عبارة الدعوة للمسح",
+        "steps": [
+            "الصق الرابط أو النص الذي يفتحه الرمز.",
+            "اختر الإطار واكتب عبارتك، مثل امسحني أو Scan me.",
+            "نزّل PNG لطابعة منزلية، أو SVG إن كان مصمم سيكبّر الصورة.",
+        ],
+        "steps_title": "ثلاث خطوات",
+        "links_title": "أدوات ذات صلة",
+        "links": [("الرمز نفسه بلا إطار", "/ar/text-qr-code"),
+                  ("مقاس الرمز المطبوع المناسب", "/ar/guides/printed-qr-code-size-contrast-quiet-zone"),
+                  ("دليل الإطارات: كيف تضيف إطارًا بلا إضرار", "/ar/guides/framed-qr-code")],
+        "guide": ("كيف تضيف إطارًا إلى رمز QR دون أن يتعطل", "/ar/guides/framed-qr-code"),
+        "script": '<script src="/js/frame.js"></script>',
+    },
+}
+
 GUIDE = {
     "en": {
         "slugs": {"en": "/guides/bulk-qr-codes", "ar": "/ar/guides/bulk-qr-codes"},
@@ -190,14 +287,32 @@ GUIDE = {
     },
 }
 
+FRAME_GUIDE = {
+    "en": {
+        "slugs": {"en": "/guides/framed-qr-code", "ar": "/ar/guides/framed-qr-code"},
+        "title": "How to Frame a QR Code Without Breaking It - QR Generator",
+        "desc": ("Which parts of a QR code a frame may cover, how much white space to keep around the pattern, "
+                 "and why a thick border can stop a phone from reading it."),
+        "h1": "How to frame a QR code without breaking it",
+        "lede": ("A frame is safe as long as it stays outside the pattern and outside the white margin around it. "
+                 "Move the border two millimetres inward and the same code stops scanning."),
+    },
+    "ar": {
+        "slugs": {"en": "/guides/framed-qr-code", "ar": "/ar/guides/framed-qr-code"},
+        "title": "كيف تضيف إطارًا إلى رمز QR دون أن يتعطل",
+        "desc": ("أي أجزاء رمز QR يجوز أن يغطيها الإطار، وكم مساحة بيضاء تُترك حول النمط، ولماذا يُعطّل "
+                 "الإطار السميك قراءة الرمز على الهاتف."),
+        "h1": "كيف تضيف إطارًا إلى رمز QR دون أن يتعطل",
+        "lede": ("الإطار آمن ما دام خارج النمط وخارج الهامش الأبيض حوله. حرّك الحدود مليمترين إلى الداخل "
+                 "ويتوقف الرمز نفسه عن المسح."),
+    },
+}
+
 
 def bulk_main(c):
-    links = "".join('<li><a href="%s">%s</a></li>' % (href, html.escape(text)) for text, href in c["links"])
-    steps = "".join("<li>%s</li>" % html.escape(step) for step in c["steps"])
-    crumbs = " / ".join('<a href="%s">%s</a>' % (href, html.escape(text)) for text, href in c["crumb"])
     return f''' id="main">
   <div class="wrap section">
-    <p class="guide-crumb">{crumbs}</p>
+    <p class="guide-crumb">{crumbs_html(c)}</p>
     <h1>{html.escape(c["h1"])}</h1>
     <p class="guide-lede">{html.escape(c["lede"])}</p>
   </div>
@@ -234,22 +349,91 @@ def bulk_main(c):
 
   <section class="wrap section" aria-labelledby="steps-title">
     <h2 id="steps-title">{html.escape(c["steps_title"])}</h2>
-    <ol class="guide-steps">{steps}</ol>
+    <ol class="guide-steps">{steps_html(c["steps"])}</ol>
   </section>
 
   <section class="wrap section" aria-labelledby="links-title">
     <h2 id="links-title">{html.escape(c["links_title"])}</h2>
-    <ul class="related">{links}</ul>
+    <ul class="related">{related_html(c["links"])}</ul>
   </section>
 </main>
 
 '''
 
 
-def guide_main(c, tool_href, tool_label, extra):
+def frame_main(c):
+    options = "".join('<option value="%s">%s</option>' % (value, html.escape(label))
+                      for value, label in c["styles"])
+    return f''' id="main">
+  <div class="wrap section">
+    <p class="guide-crumb">{crumbs_html(c)}</p>
+    <h1>{html.escape(c["h1"])}</h1>
+    <p class="guide-lede">{html.escape(c["lede"])}</p>
+  </div>
+
+  <section class="wrap section workspace" aria-labelledby="tool-title">
+    <div class="card panel-card">
+      <div class="panel-head">
+        <span class="panel-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="24" height="24" rx="4"/><path d="M10 10h5v5h-5zM18 10h4v4h-4zM10 18h4v4h-4zM18 18h4v4h-4z"/></svg></span>
+        <div class="panel-heading">
+          <h2 id="tool-title">{html.escape(c["head"])}</h2>
+          <p>{html.escape(c["sub"])}</p>
+        </div>
+      </div>
+      <form class="panel-body" id="frame-form" novalidate>
+        <div class="field field-full">
+          <label class="label" for="frame-content">{html.escape(c["content_label"])}</label>
+          <input class="input" id="frame-content" type="text" value="https://example.com/menu" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="{html.escape(c["content_ph"], quote=True)}">
+          <p class="hint">{html.escape(c["content_hint"])}</p>
+        </div>
+        <div class="field">
+          <label class="label" for="frame-text">{html.escape(c["cta_label"])}</label>
+          <input class="input" id="frame-text" type="text" maxlength="28" value="{html.escape(c["cta_ph"])}" autocomplete="off">
+          <p class="hint">{html.escape(c["cta_hint"])}</p>
+        </div>
+        <div class="field">
+          <label class="label" for="frame-style">{html.escape(c["style_label"])}</label>
+          <select class="input" id="frame-style">{options}</select>
+        </div>
+        <p class="hint">{html.escape(c["note"])}</p>
+      </form>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="frame-png" type="button" disabled>{html.escape(c["download_png"])}</button>
+        <button class="btn btn-ghost" id="frame-svg" type="button" disabled>{html.escape(c["download_svg"])}</button>
+      </div>
+      <p class="status" id="frame-status" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="card frame-preview-card">
+      <div class="panel-head">
+        <div class="panel-heading">
+          <h2>{html.escape(c["preview"])}</h2>
+        </div>
+      </div>
+      <div class="frame-preview-wrap">
+        <canvas class="frame-preview" id="frame-preview" width="1200" height="1432" role="img" aria-label="{html.escape(c["preview_alt"], quote=True)}"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="steps-title">
+    <h2 id="steps-title">{html.escape(c["steps_title"])}</h2>
+    <ol class="guide-steps">{steps_html(c["steps"])}</ol>
+  </section>
+
+  <section class="wrap section" aria-labelledby="links-title">
+    <h2 id="links-title">{html.escape(c["links_title"])}</h2>
+    <ul class="related">{related_html(c["links"])}</ul>
+  </section>
+</main>
+
+'''
+
+
+def guide_main(c, tool_href, tool_label, extra, guides_href="/guides/", home_href="/"):
     return f''' id="main" class="wrap legal-page">
   <article class="legal-card guide-page">
-    <p class="guide-crumb"><a href="/">QR Generator</a> / <a href="/guides/">Guides</a></p>
+    <p class="guide-crumb"><a href="{home_href}">QR Generator</a> / <a href="{guides_href}">Guides</a></p>
     <h1>{html.escape(c["h1"])}</h1>
     <p class="guide-lede">{html.escape(c["lede"])}</p>
     <p class="guide-inline-cta"><a href="{tool_href}">{html.escape(tool_label)}</a></p>
@@ -320,39 +504,122 @@ BULK_GUIDE_AR = """
     <a href="/ar/guides/website-link-qr-code">دليل الرمز الواحد</a> إن كنت تحتاج رمزًا واحدًا فقط.</p>
 """
 
+FRAME_GUIDE_EN = """
+    <h2 id="quiet">The part a frame must not cover</h2>
+    <p>Every QR code carries a white margin called the quiet zone: four modules wide on all sides. A scanner uses
+    it to find where the pattern starts and ends. Cover it with a border, a photo or a caption and the same code
+    that scanned on screen will refuse to scan on paper.</p>
+    <p>So a frame has to sit <em>outside</em> that margin. In practice: leave the width of four small squares of
+    white on every side, then start the border. If you have to crop, crop the frame, never the code.</p>
 
-HOME_CARD = {
-    "en": '''  <!-- new tools: bulk -->
-  <section class="wrap section" id="tools" aria-labelledby="tools-title">
-    <div class="section-head">
-      <h2 id="tools-title">More tools</h2>
-      <p>Batch codes and print-ready helpers. Same engine, same privacy: everything is made in your browser.</p>
-    </div>
-    <div class="tool-grid">
-      <a class="tool-card" href="/bulk-qr-code-generator">
-        <span class="t-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="9" height="9" rx="2"/><rect x="19" y="4" width="9" height="9" rx="2"/><rect x="4" y="19" width="9" height="9" rx="2"/><path d="M19 19h4v4h-4zM25 25h3M19 26h3v2"/></svg></span>
-        <span><span class="t-name">Bulk codes</span><span class="t-desc">Up to 100 codes, one ZIP</span></span>
-      </a>
-    </div>
-  </section>
+    <h2 id="types">Frames that survive printing</h2>
+    <ul>
+      <li><strong>Text under the code.</strong> The safest of all: a line reading Scan me below the pattern, with
+      nothing touching the code itself. This is what the <a href="/framed-qr-code-generator">framed generator</a>
+      makes by default.</li>
+      <li><strong>Bars and panels.</strong> A solid colour band above or below works equally well, as long as the
+      band stops before the white margin. Keep the text on that band high-contrast.</li>
+      <li><strong>Thin outlines.</strong> Fine, but only outside the margin; an outline drawn tight around the
+      black squares can merge with the finder patterns and confuse a scanner.</li>
+      <li><strong>Avoid.</strong> Logos and arrows inside the code, heavy shadows across it, and gradients that
+      make the dark modules lighter than the light ones.</li>
+    </ul>
 
-''',
-    "ar": '''  <!-- new tools: bulk -->
-  <section class="wrap section" id="tools" aria-labelledby="tools-title">
-    <div class="section-head">
-      <h2 id="tools-title">أدوات أخرى</h2>
-      <p>رموز بالجملة وأدوات جاهزة للطباعة. المحرك نفسه والخصوصية نفسها: كل شيء يُنشأ في متصفحك.</p>
-    </div>
-    <div class="tool-grid">
-      <a class="tool-card" href="/ar/bulk-qr-code">
-        <span class="t-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="9" height="9" rx="2"/><rect x="19" y="4" width="9" height="9" rx="2"/><rect x="4" y="19" width="9" height="9" rx="2"/><path d="M19 19h4v4h-4zM25 25h3M19 26h3v2"/></svg></span>
-        <span><span class="t-name">رموز بالجملة</span><span class="t-desc">حتى 100 رمز في ملف ZIP</span></span>
-      </a>
-    </div>
-  </section>
+    <h2 id="size">Size, colour and contrast</h2>
+    <p>Print the code at least 20 mm wide and keep the frame small enough that the code still fits the card. Dark
+    modules on a light background is the rule, and a contrast ratio above 4.5:1 is a reasonable target; teal on
+    white and black on white both pass comfortably.</p>
+    <p>One more thing worth checking: the call to action has to make sense on its own. "Scan me" on a table card
+    and "Scan me" on a shop window are read by the same person in different moods; add the smallest hint of what
+    happens next when there is room for it.</p>
 
-''',
+    <p><a href="/framed-qr-code-generator">Open the framed QR generator</a>, or read
+    <a href="/guides/printed-qr-code-size-contrast-quiet-zone">the print-size guide</a> before you send anything
+    to a printer.</p>
+"""
+
+FRAME_GUIDE_AR = """
+    <h2 id="quiet">الجزء الذي لا يجوز أن يغطيه الإطار</h2>
+    <p>يحمل كل رمز QR هامشًا أبيض يُسمى منطقة الهدوء، عرضه أربع وحدات من كل جهة. يستخدمه الماسح ليعرف أين يبدأ
+    النمط وأين ينتهي. غطِّه بإطار أو صورة أو عبارة، ويرفض الرمز نفسه المسح على الورق بعد أن كان يُمسح على الشاشة.</p>
+    <p>لذلك يجب أن يقع الإطار <em>خارج</em> ذلك الهامش. عمليًا: اترك عرض أربعة مربعات صغيرة بيضاء من كل جهة،
+    ثم ابدأ الإطار. وإن اضطررت إلى الاقتصاص فاقتصّ من الإطار ولا تقتصّ من الرمز أبدًا.</p>
+
+    <h2 id="types">إطارات تصمد أمام الطباعة</h2>
+    <ul>
+      <li><strong>نص أسفل الرمز.</strong> الأكثر أمانًا: سطر يقرأ «امسحني» تحت النمط دون أن يلمس الرمز.
+      هذا ما ينشئه <a href="/ar/framed-qr-code">مولد الإطارات</a> افتراضيًا.</li>
+      <li><strong>الأشرطة واللوحات.</strong> شريط لون صلب أعلى الرمز أو أسفله يعمل جيدًا أيضًا، بشرط أن يتوقف
+      قبل الهامش الأبيض، وأن يكون نصه عالي التباين.</li>
+      <li><strong>الإطارات الرفيعة.</strong> مقبولة إن بقيت خارج الهامش؛ أما الإطار الملاصق للمربعات السوداء فقد
+      يندمج مع أنماط التحديد ويُربك الماسح.</li>
+      <li><strong>ما يُتجنّب.</strong> الشعارات والأسهم داخل الرمز، والظلال الثقيلة فوقه، والتدرجات التي تجعل
+      الوحدات الغامقة أفتح من الفاتحة.</li>
+    </ul>
+
+    <h2 id="size">المقاس واللون والتباين</h2>
+    <p>اطبع الرمز بعرض 20 مم على الأقل، وأبقِ الإطار صغيرًا بما يكفي ليتسع الرمز في البطاقة. القاعدة: وحدات
+    غامقة على خلفية فاتحة، ونسبة تباين أعلى من 4.5:1 هدف معقول؛ الأخضر المزرق على الأبيض والأسود على الأبيض
+    يجتازانها بسهولة.</p>
+    <p>وهناك ما يستحق التحقق: يجب أن تكون عبارة الدعوة مفهومة بذاتها. «امسحني» على بطاقة طاولة و«امسحني» على
+    واجهة متجر يقرأها الشخص نفسه في حالتين مختلفتين؛ أضف تلميحًا صغيرًا لما يحدث بعد المسح إن وُجد متسع.</p>
+
+    <p><a href="/ar/framed-qr-code">افتح مولد الرموز المؤطرة</a>، أو اقرأ
+    <a href="/ar/guides/printed-qr-code-size-contrast-quiet-zone">دليل مقاس الطباعة والتباين</a> قبل أن ترسل
+    شيئًا إلى المطبعة.</p>
+"""
+
+# ---------------------------------------------------------------- homepage
+
+START = "<!-- new tools:start -->"
+END = "<!-- new tools:end -->"
+LEGACY = "<!-- new tools: bulk -->"
+
+BULK_ICON = ('<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">'
+             '<rect x="4" y="4" width="9" height="9" rx="2"/><rect x="19" y="4" width="9" height="9" rx="2"/>'
+             '<rect x="4" y="19" width="9" height="9" rx="2"/><path d="M19 19h4v4h-4zM25 25h3M19 26h3v2"/></svg>')
+FRAME_ICON = ('<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">'
+              '<rect x="3" y="3" width="26" height="26" rx="4"/><path d="M10 10h5v5h-5zM18 10h4v4h-4zM10 18h4v4h-4z"/>'
+              '<path d="M9 25h14"/></svg>')
+
+CARDS = [
+    {"href": {"en": "/bulk-qr-code-generator", "ar": "/ar/bulk-qr-code"},
+     "icon": BULK_ICON,
+     "name": {"en": "Bulk codes", "ar": "رموز بالجملة"},
+     "desc": {"en": "Up to 100 codes, one ZIP", "ar": "حتى 100 رمز في ملف ZIP"}},
+    {"href": {"en": "/framed-qr-code-generator", "ar": "/ar/framed-qr-code"},
+     "icon": FRAME_ICON,
+     "name": {"en": "Framed codes", "ar": "رموز بإطار"},
+     "desc": {"en": "Frame and \"Scan me\" text", "ar": "إطار وعبارة «امسحني»"}},
+]
+
+HOME_HEAD = {
+    "en": ("More tools", "Batch codes and print-ready helpers. Same engine, same privacy: "
+                         "everything is made in your browser."),
+    "ar": ("أدوات أخرى", "رموز بالجملة وأدوات جاهزة للطباعة. المحرك نفسه والخصوصية نفسها: "
+                         "كل شيء يُنشأ في متصفحك."),
 }
+
+
+def card_section(lang):
+    cards = []
+    for card in CARDS:
+        cards.append(
+            '      <a class="tool-card" href="%s">\n'
+            '        <span class="t-icon">%s</span>\n'
+            '        <span><span class="t-name">%s</span><span class="t-desc">%s</span></span>\n'
+            '      </a>\n'
+            % (card["href"][lang], card["icon"],
+               html.escape(card["name"][lang]), html.escape(card["desc"][lang])))
+    head, sub = HOME_HEAD[lang]
+    body = ('  <section class="wrap section" id="tools" aria-labelledby="tools-title">\n'
+            '    <div class="section-head">\n'
+            '      <h2 id="tools-title">%s</h2>\n'
+            '      <p>%s</p>\n'
+            '    </div>\n'
+            '    <div class="tool-grid">\n%s    </div>\n'
+            '  </section>\n  ' % (html.escape(head), html.escape(sub), "".join(cards)))
+    return START + '\n' + body + END + '\n\n'
 
 
 def add_home_cards():
@@ -361,14 +628,24 @@ def add_home_cards():
     for lang, rel in (("en", "index.html"), ("ar", "ar/index.html")):
         path = SRC / rel
         doc = path.read_text(encoding="utf-8")
-        if "<!-- new tools: bulk -->" in doc:
-            continue
-        anchor = '<div class="tool-grid" id="tool-grid"></div>'
-        if anchor not in doc:
-            raise SystemExit(f"{rel}: tool grid not found")
-        doc = doc.replace(anchor + "\n  </section>\n", anchor + "\n  </section>\n\n" + HOME_CARD[lang], 1)
-        path.write_text(doc, encoding="utf-8")
-        added.append(rel)
+        block = card_section(lang)
+        if START in doc and END in doc:
+            pre, rest = doc.split(START, 1)
+            _, post = rest.split(END, 1)
+            new = pre + block + post.lstrip("\n")
+        elif LEGACY in doc:
+            pre, rest = doc.split(LEGACY, 1)
+            cut = rest.index("</section>") + len("</section>")
+            new = pre + block + rest[cut:].lstrip("\n")
+        else:
+            anchor = '<div class="tool-grid" id="tool-grid"></div>'
+            if anchor not in doc:
+                raise SystemExit(f"{rel}: tool grid not found")
+            new = doc.replace(anchor + "\n  </section>\n",
+                              anchor + "\n  </section>\n\n" + block, 1)
+        if new != doc:
+            path.write_text(new, encoding="utf-8")
+            added.append(rel)
     return added
 
 
@@ -394,36 +671,57 @@ def sitemap_add(entries):
     return len(blocks)
 
 
+# ---------------------------------------------------------------- build
+
+PAGES = [
+    ("bulk", BULK, bulk_main),
+    ("frame", FRAME, frame_main),
+]
+
+GUIDES = [
+    {"tool": BULK, "cfg": GUIDE,
+     "body": {"en": BULK_GUIDE_EN, "ar": BULK_GUIDE_AR},
+     "label": {"en": "Open the bulk generator", "ar": "افتح المولد بالجملة"}},
+    {"tool": FRAME, "cfg": FRAME_GUIDE,
+     "body": {"en": FRAME_GUIDE_EN, "ar": FRAME_GUIDE_AR},
+     "label": {"en": "Open the framed QR generator", "ar": "افتح مولد الرموز المؤطرة"}},
+]
+
+
 def main():
     written = []
-    for lang in ("en", "ar"):
-        c = BULK[lang]
-        page = shell(lang, "tool", c["slugs"], c["title"], c["desc"], bulk_main(c),
-                     scripts=c["script"])
-        out = SRC / ((c["slugs"]["en"] if lang == "en" else c["slugs"]["ar"]).lstrip("/") + ".html")
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(page, encoding="utf-8")
-        written.append(out.relative_to(ROOT))
+    for key, cfg, builder in PAGES:
+        for lang in ("en", "ar"):
+            c = cfg[lang]
+            page = shell(lang, "tool", c["slugs"], c["title"], c["desc"], builder(c),
+                         scripts=c["script"])
+            out = SRC / ((c["slugs"]["en"] if lang == "en" else c["slugs"]["ar"]).lstrip("/") + ".html")
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(page, encoding="utf-8")
+            written.append(out.relative_to(ROOT))
 
-    for lang in ("en", "ar"):
-        c = GUIDE[lang]
-        tool_href = BULK[lang]["slugs"][lang]
-        tool_label = "Open the bulk generator" if lang == "en" else "افتح المولد بالجملة"
-        body = BULK_GUIDE_EN if lang == "en" else BULK_GUIDE_AR
-        page = shell(lang, "guide", c["slugs"], c["title"], c["desc"],
-                     guide_main(c, tool_href, tool_label, body))
-        out = SRC / ((c["slugs"]["en"] if lang == "en" else c["slugs"]["ar"]).lstrip("/") + ".html")
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(page, encoding="utf-8")
-        written.append(out.relative_to(ROOT))
+    for guide in GUIDES:
+        for lang in ("en", "ar"):
+            c = guide["cfg"][lang]
+            tool_href = guide["tool"][lang]["slugs"][lang]
+            page = shell(lang, "guide", c["slugs"], c["title"], c["desc"],
+                         guide_main(c, tool_href, guide["label"][lang], guide["body"][lang],
+                                    "/guides/" if lang == "en" else "/ar/guides/",
+                                    "/" if lang == "en" else "/ar/"))
+            out = SRC / ((c["slugs"]["en"] if lang == "en" else c["slugs"]["ar"]).lstrip("/") + ".html")
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(page, encoding="utf-8")
+            written.append(out.relative_to(ROOT))
 
     for rel in add_home_cards():
-        print("homepage card added:", rel)
+        print("homepage cards updated:", rel)
 
-    added = sitemap_add([
-        (BULK["en"]["slugs"]["en"], BULK["en"]["slugs"]["ar"], "0.8"),
-        (GUIDE["en"]["slugs"]["en"], GUIDE["en"]["slugs"]["ar"], "0.6"),
-    ])
+    entries = []
+    for key, cfg, builder in PAGES:
+        entries.append((cfg["en"]["slugs"]["en"], cfg["en"]["slugs"]["ar"], "0.8"))
+    for guide in GUIDES:
+        entries.append((guide["cfg"]["en"]["slugs"]["en"], guide["cfg"]["en"]["slugs"]["ar"], "0.6"))
+    added = sitemap_add(entries)
     for path in written:
         print("wrote", path)
     print(f"sitemap: {added} new url entries")
