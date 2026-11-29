@@ -115,6 +115,29 @@
     <div class="tool-grid" id="tool-grid"></div>
   </section>
 
+<!-- new tools:start -->
+  <section class="wrap section" id="tools" aria-labelledby="tools-title">
+    <div class="section-head">
+      <h2 id="tools-title">أدوات أخرى</h2>
+      <p>رموز بالجملة وأدوات جاهزة للطباعة. المحرك نفسه والخصوصية نفسها: كل شيء يُنشأ في متصفحك.</p>
+    </div>
+    <div class="tool-grid">
+      <a class="tool-card" href="/ar/bulk-qr-code">
+        <span class="t-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="9" height="9" rx="2"/><rect x="19" y="4" width="9" height="9" rx="2"/><rect x="4" y="19" width="9" height="9" rx="2"/><path d="M19 19h4v4h-4zM25 25h3M19 26h3v2"/></svg></span>
+        <span><span class="t-name">رموز بالجملة</span><span class="t-desc">حتى 100 رمز في ملف ZIP</span></span>
+      </a>
+      <a class="tool-card" href="/ar/framed-qr-code">
+        <span class="t-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="4"/><path d="M10 10h5v5h-5zM18 10h4v4h-4zM10 18h4v4h-4z"/><path d="M9 25h14"/></svg></span>
+        <span><span class="t-name">رموز بإطار</span><span class="t-desc">إطار وعبارة «امسحني»</span></span>
+      </a>
+          <a class="tool-card" href="/ar/printable-qr-card">
+        <span class="t-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 4h9l5 5v19H9z"/><path d="M18 4v5h5"/><path d="M13 14h4v4h-4zM20 14h2M13 21h2M19 21h3v3h-3z"/></svg></span>
+        <span><span class="t-name">بطاقات للطباعة</span><span class="t-desc">بطاقات Wi-Fi وطاولة بحجم A4</span></span>
+      </a>
+</div>
+  </section>
+  <!-- new tools:end -->
+
   <section class="wrap section workspace" id="workspace" aria-labelledby="tool-title">
     <div class="card panel-card">
       <div class="panel-head">
@@ -252,7 +275,7 @@
   <section class="wrap section" id="guides" aria-labelledby="guides-list-title">
     <div class="section-head">
       <h2 id="guides-list-title">أدلة الباركود</h2>
-      <p>خمسة عشر دليلًا عمليًا: ماذا تضع في الباركود، وبأي حجم تطبعه، ولماذا يفشل المسح أحيانًا.</p>
+      <p>ثمانية عشر دليلًا عمليًا: ماذا تضع في الباركود، وبأي حجم تطبعه، ولماذا يفشل المسح أحيانًا.</p>
     </div>
     <ul class="guide-list two-col">
       <li><a href="/ar/guides/website-link-qr-code">باركود روابط المواقع</a></li>
@@ -270,6 +293,9 @@
       <li><a href="/ar/guides/are-qr-codes-safe">هل الباركود آمن؟</a></li>
       <li><a href="/ar/guides/static-vs-dynamic-qr-codes">الثابت والمتحرك</a></li>
       <li><a href="/ar/guides/why-qr-code-not-scanning">لماذا لا يُقرأ الباركود</a></li>
+      <li><a href="/ar/guides/bulk-qr-codes">باركود بالجملة</a></li>
+      <li><a href="/ar/guides/framed-qr-code">إطار الباركود</a></li>
+      <li><a href="/ar/guides/printable-qr-card">بطاقات الباركود للطباعة</a></li>
     </ul>
     <p><a class="btn btn-ghost" href="/ar/guides/">كل الأدلة</a></p>
   </section>
@@ -345,5 +371,6 @@
 <script src="../js/qr-core.js"></script>
 <script src="../js/app.js?v=13"></script>
 <script src="../js/cookie.js"></script>
+<script defer src="/js/reader-paste.js"></script>
 </body>
 </html>

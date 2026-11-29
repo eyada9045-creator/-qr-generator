@@ -39,7 +39,37 @@ from build_site import SITE_ORIGIN as BASE  # the site URL is defined once, ther
 PUBLISHED = "2026-11-25"
 DATE_EN = "25 November 2026"
 DATE_AR = "25 نوفمبر 2026"
-COUNT = 15
+COUNT = 15  # articles written by this script
+TOTAL = 18  # articles linked from the indexes, counting the three later tools
+
+# Guides whose pages are written by the newer tool builders (bulk QR, framed QR,
+# printable card). They are listed on both indexes, numbered after the rest.
+NEW_GUIDES = [
+    {
+        "slug": "bulk-qr-codes", "read": 3,
+        "cat_en": "Bulk work", "cat_ar": "الدفعات",
+        "card_en": "Print a sheet of codes from one list, and keep file names matched to rows.",
+        "card_ar": "اطبع ورقة كاملة من الرموز من قائمة واحدة، وأبقِ أسماء الملفات مطابقة للصفوف.",
+        "en": {"title": "Bulk QR codes: many codes, one sheet"},
+        "ar": {"title": "باركود QR بالجملة: رموز كثيرة في ورقة واحدة"},
+    },
+    {
+        "slug": "framed-qr-code", "read": 3,
+        "cat_en": "Design", "cat_ar": "التصميم",
+        "card_en": "Add a border or caption without eating the quiet zone the scanner needs.",
+        "card_ar": "أضف إطارًا أو عبارة دون أن تلتهم منطقة الهدوء التي يحتاجها الماسح.",
+        "en": {"title": "How to frame a QR code without breaking it"},
+        "ar": {"title": "كيف تضيف إطارًا إلى رمز QR دون أن يتعطل"},
+    },
+    {
+        "slug": "printable-qr-card", "read": 3,
+        "cat_en": "Printing", "cat_ar": "الطباعة",
+        "card_en": "Choose the paper, size and fold that survive a table and a pocket.",
+        "card_ar": "اختر الورق والمقاس والثني الذي يصمد على الطاولة وفي الجيب.",
+        "en": {"title": "Printable QR cards: paper, size and folding"},
+        "ar": {"title": "بطاقات QR للطباعة: الورق والمقاس والثني"},
+    },
+]
 
 ICON = ("<link rel=\"icon\" href=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' "
         "viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d9488'/%3E%3Cg "
@@ -391,7 +421,7 @@ def article(guide, lang, index, guides):
         f'    <p class="guide-byline">'
         f'<span>{s["by"]} <a href="{"/ar/about" if lang == "ar" else "/about"}">{s["team"]}</a></span>'
         f'<span>{s["published"]} <time datetime="{PUBLISHED}">{DATE_EN if lang == "en" else DATE_AR}</time></span>'
-        f'<span>{s["guide"]} {number} {s["of"]} {COUNT}</span>'
+        f'<span>{s["guide"]} {number} {s["of"]} {TOTAL}</span>'
         f'<span>{guide["read"]} {s["read"]}</span></p>'
     )
     qr = guide["qr"]
@@ -456,11 +486,12 @@ def article(guide, lang, index, guides):
 
 def index_page(lang, guides):
     s = SITE[lang]
+    guides = guides + NEW_GUIDES
     if lang == "en":
-        title = "QR code guides: 15 practical how-to articles"
-        desc = ("Fifteen step-by-step QR code guides: links, WiFi, menus, WhatsApp, contact "
-                "cards, maps, events, files, payments, scanning, print sizes and safety.")
-        lede = ("Fifteen guides for people who need a code to work in the real world: on a table, "
+        title = "QR code guides: 18 practical how-to articles"
+        desc = ("Eighteen step-by-step QR code guides: links, WiFi, menus, WhatsApp, contact "
+                "cards, maps, events, files, payments, scanning, print sizes, batching and safety.")
+        lede = ("Eighteen guides for people who need a code to work in the real world: on a table, "
                 "on a wall, on a business card or a delivery van. Each one is a complete "
                 "walk-through with a sample code, the mistakes that actually happen, and a link "
                 "to the generator that makes it.")
@@ -471,10 +502,10 @@ def index_page(lang, guides):
         all_label = "Read the Arabic guides"
         all_href = "/ar/guides/"
     else:
-        title = "أدلة رموز QR: خمسة عشر دليلًا عمليًا"
-        desc = ("خمسة عشر دليلًا عمليًا لرموز QR: الروابط والواي فاي وقوائم المطاعم وواتساب "
-                "وبطاقات التواصل والخرائط والفعاليات والملفات والمدفوعات والمسح والأحجام.")
-        lede = ("خمسة عشر دليلًا لمن يحتاج أن يعمل الرمز في الواقع: على طاولة أو حائط أو بطاقة عمل "
+        title = "أدلة رموز QR: ثمانية عشر دليلًا عمليًا"
+        desc = ("ثمانية عشر دليلًا عمليًا لرموز QR: الروابط والواي فاي وقوائم المطاعم وواتساب "
+                "وبطاقات التواصل والخرائط والفعاليات والملفات والمدفوعات والمسح والأحجام والدفعات.")
+        lede = ("ثمانية عشر دليلًا لمن يحتاج أن يعمل الرمز في الواقع: على طاولة أو حائط أو بطاقة عمل "
                 "أو سيارة توصيل. كل دليل شرح كامل مع رمز نموذجي، والأخطاء التي تحدث فعلًا، ورابط "
                 "إلى المولّد الذي ينشئه.")
         start = """    <h2 id="start">من أين تبدأ</h2>
@@ -487,9 +518,9 @@ def index_page(lang, guides):
     cards = []
     for i, guide in enumerate(guides):
         href = f"/guides/{guide['slug']}" if lang == "en" else f"/ar/guides/{guide['slug']}"
-        meta = (f'Guide {i+1} {s["of"]} {COUNT} &middot; {guide["read"]} {s["read"]}'
+        meta = (f'Guide {i+1} {s["of"]} {TOTAL} &middot; {guide["read"]} {s["read"]}'
                 if lang == "en" else
-                f'{s["guide"]} {i+1} {s["of"]} {COUNT} &middot; {guide["read"]} {s["read"]}')
+                f'{s["guide"]} {i+1} {s["of"]} {TOTAL} &middot; {guide["read"]} {s["read"]}')
         cards.append(
             f'      <a class="guide-card" href="{href}">\n'
             f'        <span class="guide-tag">{guide[f"cat_{lang}"]}</span>\n'

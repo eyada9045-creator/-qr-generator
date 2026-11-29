@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bulk QR Codes: Many Codes, One Sheet - QR Generator</title>
+<meta name="description" content="How to make a list of QR codes at once, how many fit on an A4 sheet at a readable size, and how to check a whole batch without scanning all of them.">
+<meta name="theme-color" content="#0f766e">
+<link rel="canonical" href="https://qr-generator-5ti.pages.dev/guides/bulk-qr-codes">
+<link rel="alternate" hreflang="en" href="https://qr-generator-5ti.pages.dev/guides/bulk-qr-codes">
+<link rel="alternate" hreflang="ar" href="https://qr-generator-5ti.pages.dev/ar/guides/bulk-qr-codes">
+<link rel="alternate" hreflang="x-default" href="https://qr-generator-5ti.pages.dev/guides/bulk-qr-codes">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="QR Generator">
+<meta property="og:title" content="Bulk QR Codes: Many Codes, One Sheet - QR Generator">
+<meta property="og:description" content="How to make a list of QR codes at once, how many fit on an A4 sheet at a readable size, and how to check a whole batch without scanning all of them.">
+<meta property="og:url" content="https://qr-generator-5ti.pages.dev/guides/bulk-qr-codes">
+<meta property="og:image" content="https://qr-generator-5ti.pages.dev/img/og-cover.png">
+<meta property="og:image:alt" content="QR code for a website link (test it first)">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_AE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to make a list of QR codes at once, how many fit on an A4 sheet at a readable size, and how to check a whole batch without scanning all of them.">
+<meta name="twitter:description" content="How to make a list of QR codes at once, how many fit on an A4 sheet at a readable size, and how to check a whole batch without scanning all of them.">
+<meta name="twitter:image" content="https://qr-generator-5ti.pages.dev/img/og-cover.png">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d9488'/%3E%3Cg fill='%23fff'%3E%3Crect x='6' y='6' width='8' height='8' rx='1.5'/%3E%3Crect x='18' y='6' width='8' height='8' rx='1.5'/%3E%3Crect x='6' y='18' width='8' height='8' rx='1.5'/%3E%3Crect x='18' y='18' width='4' height='4' rx='1'/%3E%3Crect x='24' y='24' width='2' height='2' rx='.5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="/css/styles.css?v=9">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Bulk QR Codes: Many Codes, One Sheet","url":"https://qr-generator-5ti.pages.dev/guides/bulk-qr-codes","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":"en","description":"How to make a list of QR codes at once, how many fit on an A4 sheet at a readable size, and how to check a whole batch without scanning all of them.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"QR Generator","item":"https://qr-generator-5ti.pages.dev/"},{"@type":"ListItem","position":2,"name":"Generators","item":"https://qr-generator-5ti.pages.dev/#generators"},{"@type":"ListItem","position":3,"name":"Bulk QR Codes: Many Codes, One Sheet","item":"https://qr-generator-5ti.pages.dev/guides/bulk-qr-codes"}]}]}</script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="QR Generator home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <rect width="32" height="32" rx="8" fill="#0d9488"/>
+        <g fill="#fff"><rect x="6" y="6" width="8" height="8" rx="1.5"/><rect x="18" y="6" width="8" height="8" rx="1.5"/><rect x="6" y="18" width="8" height="8" rx="1.5"/><rect x="18" y="18" width="4" height="4" rx="1"/><rect x="24" y="24" width="2" height="2" rx=".5"/></g>
+      </svg>
+      <span class="brand-text">QR <span>Generator</span></span>
+    </a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+      <span class="nav-toggle-bars" aria-hidden="true"></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="/#generators">Generators</a>
+      <a href="/guides/" aria-current="page">Guides</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy">Privacy</a>
+    </nav>
+    <a class="lang-btn" href="/ar/guides/website-link-qr-code" hreflang="ar" lang="ar" data-lang-choice="ar" aria-label="Read this page in Arabic">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg>
+      <span>العربية</span>
+    </a>
+  </div>
+</header>
+
+<main id="main" class="wrap legal-page">
+  <article class="legal-card guide-page">
+    <p class="guide-crumb"><a href="/">QR Generator</a> / <a href="/guides/">Guides</a></p>
+    <h1>Bulk QR codes: many codes, one sheet</h1>
+    <p class="guide-lede">A batch of QR codes only fails in two places: codes too small to scan, and files named in a way nobody can match to a row. Both are avoided before printing.</p>
+    <p class="guide-inline-cta"><a href="/bulk-qr-code-generator">Open the bulk generator</a></p>
+    
+    <h2 id="how-many">How many codes fit on one sheet</h2>
+    <p>An A4 page is 210 mm wide. Leave 12 mm of margin on each side and you have 186 mm to fill. A QR code needs
+    at least 20 mm on a side to scan reliably from a phone held in one hand, and 25 mm is comfortable. That gives
+    seven codes across and nine down: 63 codes per sheet at 25 mm, or more if you accept the 20 mm minimum.</p>
+    <p>Below 20 mm the failure is not the pattern but the printer. Home printers bleed ink by a fraction of a
+    millimetre, and a code printed at 15 mm loses enough edge contrast that older phones give up. If you need
+    small codes, print fewer per sheet and use a laser printer on matte paper.</p>
+
+    <h2 id="batch">Make the batch, then check the batch</h2>
+    <ol>
+      <li>Collect the values in a spreadsheet, one per row. A column of links, or table numbers, or coupon codes.</li>
+      <li>Paste that column into the <a href="/bulk-qr-code-generator">bulk generator</a>. The order of the lines
+      is the order of the files, so keep the sheet sorted the way you want the codes numbered.</li>
+      <li>Download the ZIP. It contains <code>001.png</code> to <code>100.png</code> plus a <code>codes.txt</code>
+      sheet that pairs each file with its line.</li>
+      <li>Scan three codes from the batch, not one: the first, one from the middle and the last. If they read, the
+      rest were made the same way.</li>
+    </ol>
+
+    <h2 id="mistakes">The two mistakes worth avoiding</h2>
+    <p><strong>Unreadable file names.</strong> A folder of codes called <code>001.png</code> is only useful with the
+    text sheet beside it. If the codes go to a designer, rename them to what they point at before sending.</p>
+    <p><strong>Long links.</strong> The same address with tracking parameters can triple the number of modules in
+    the pattern and make the code unreadable at 20 mm. Trim the link first; short addresses print better and scan
+    from further away.</p>
+
+    <p>Ready to try it? <a href="/bulk-qr-code-generator">Open the bulk generator</a>, or read
+    <a href="/guides/website-link-qr-code">the single-link guide</a> first if you only need one code.</p>
+
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p><strong>QR Generator</strong> &middot; Free bilingual QR codes, made in your browser.</p>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="/#generators">Generators</a>
+      <a href="/guides/">Guides</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms of Service</a>
+      <a href="/privacy#cookies" data-cookie-settings>Cookie settings</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/js/cookie.js"></script>
+<script src="/js/article.js"></script>
+</body>
+</html>

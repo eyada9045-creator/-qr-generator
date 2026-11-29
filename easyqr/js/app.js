@@ -1004,14 +1004,34 @@
 
   /* ================================================================ tool grid */
 
+  /* Cards are built as elements and named with textContent, so a translated
+     tool name can never be read as markup. The icon is a fixed local SVG. */
   function renderToolGrid() {
-    grid.innerHTML = TOOLS.map(function (tool) {
-      return '<a class="tool-card" href="' + toolHref(tool.id) + '" data-tool="' + tool.id + '">' +
-        '<span class="t-icon">' + iconSVG(tool.icon) + '</span>' +
-        '<span><span class="t-name">' + escapeHTML(L(tool.name)) + '</span>' +
-        '<span class="t-desc">' + escapeHTML(L(tool.desc)) + '</span></span>' +
-        '</a>';
-    }).join('');
+    grid.textContent = '';
+    TOOLS.forEach(function (tool) {
+      var card = document.createElement('a');
+      card.className = 'tool-card';
+      card.href = toolHref(tool.id);
+      card.setAttribute('data-tool', tool.id);
+
+      var icon = document.createElement('span');
+      icon.className = 't-icon';
+      icon.innerHTML = iconSVG(tool.icon);
+
+      var body = document.createElement('span');
+      var name = document.createElement('span');
+      name.className = 't-name';
+      name.textContent = L(tool.name);
+      var desc = document.createElement('span');
+      desc.className = 't-desc';
+      desc.textContent = L(tool.desc);
+
+      body.appendChild(name);
+      body.appendChild(desc);
+      card.appendChild(icon);
+      card.appendChild(body);
+      grid.appendChild(card);
+    });
   }
 
   /* Every generator has its own page, so a card is a real link rather than a
@@ -1111,57 +1131,129 @@
 
   /* ================================================================ form */
 
-  function fieldHTML(tool, field) {
+  /* Only the developer-written skeleton goes through innerHTML: ids, types and
+     classes, never a translated string and never anything the visitor typed.
+     Labels, hints, placeholders, options and values are filled in afterwards as
+     text nodes and control properties (see fillField/fillMenu). */
+  function fieldShell(tool, field) {
     var id = 'f-' + tool.id + '-' + field.k;
-    var value = state[tool.id][field.k];
-    var label = escapeHTML(L(field.label));
     var control;
 
     if (field.type === 'textarea') {
-      control = '<textarea class="input" id="' + id + '" data-k="' + field.k + '" rows="' + (field.rows || 4) + '" placeholder="' + escapeHTML(L(field.ph)) + '">' + escapeHTML(value) + '</textarea>';
+      control = '<textarea class="input" id="' + id + '" data-k="' + field.k + '" rows="' + (field.rows || 4) + '"></textarea>';
     } else if (field.type === 'select') {
-      control = '<select class="input" id="' + id + '" data-k="' + field.k + '">' + field.options.map(function (option) {
-        return '<option value="' + escapeHTML(option.value) + '"' + (option.value === value ? ' selected' : '') + '>' + escapeHTML(L(option.label)) + '</option>';
-      }).join('') + '</select>';
+      control = '<select class="input" id="' + id + '" data-k="' + field.k + '"></select>';
     } else if (field.type === 'checkbox') {
-      return '<div class="field field-full"><label class="check" for="' + id + '"><input type="checkbox" id="' + id + '" data-k="' + field.k + '"' + (value ? ' checked' : '') + '> ' + label + '</label></div>';
+      return '<div class="field field-full"><label class="check" for="' + id + '"><input type="checkbox" id="' + id + '" data-k="' + field.k + '"> <span data-role="label"></span></label></div>';
     } else {
       var inputmode = field.type === 'email' ? ' inputmode="email"' : (field.type === 'tel' ? ' inputmode="tel"' : (field.type === 'url' ? ' inputmode="url"' : ''));
-      control = '<input class="input" id="' + id + '" data-k="' + field.k + '" type="' + field.type + '"' + inputmode + ' value="' + escapeHTML(value) + '" placeholder="' + escapeHTML(L(field.ph)) + '">';
+      control = '<input class="input" id="' + id + '" data-k="' + field.k + '" type="' + field.type + '"' + inputmode + '>';
     }
 
     return '<div class="field' + (field.full ? ' field-full' : '') + '">' +
-      '<label class="label" for="' + id + '">' + label + '</label>' + control +
-      (field.hint ? '<p class="hint">' + escapeHTML(L(field.hint)) + '</p>' : '') +
+      '<label class="label" for="' + id + '"></label>' + control +
+      (field.hint ? '<p class="hint" data-role="hint"></p>' : '') +
       (field.type === 'url' ? '<p class="hint hint-caution" data-url-warning="' + field.k + '" role="status" hidden></p>' : '') +
       '</div>';
   }
 
-  function menuRowsHTML() {
+  /* Writes the translated copy and the remembered value of one field without
+     touching innerHTML at all. */
+  function fillField(tool, field) {
+    var id = 'f-' + tool.id + '-' + field.k;
+    var input = document.getElementById(id);
+    if (!input) { return; }
+    var value = state[tool.id][field.k];
+    var wrap = input.closest('.field');
+
+    if (field.type === 'checkbox') {
+      input.checked = !!value;
+      var checkLabel = wrap && wrap.querySelector('[data-role="label"]');
+      if (checkLabel) { checkLabel.textContent = L(field.label); }
+      return;
+    }
+
+    var label = wrap && wrap.querySelector('label.label');
+    if (label) { label.textContent = L(field.label); }
+
+    if (field.type === 'select') {
+      (field.options || []).forEach(function (option) {
+        var item = document.createElement('option');
+        item.value = option.value;
+        item.textContent = L(option.label);
+        input.appendChild(item);
+      });
+      input.value = value == null ? '' : String(value);
+    } else {
+      input.placeholder = L(field.ph);
+      input.value = value == null ? '' : String(value);
+    }
+
+    var hint = wrap && wrap.querySelector('[data-role="hint"]');
+    if (hint) { hint.textContent = L(field.hint); }
+  }
+
+  function menuRowsShell() {
     var items = state.menu.items;
     var rows = items.map(function (item, index) {
-      var number = index + 1;
       return '<div class="menu-row">' +
-        '<input class="input" type="text" data-item-name="' + index + '" value="' + escapeHTML(item.name) + '" placeholder="' + escapeHTML(t('menu.dish')) + '" aria-label="' + escapeHTML(t('menu.dish') + ' ' + number) + '">' +
-        '<input class="input menu-price" type="text" inputmode="decimal" data-item-price="' + index + '" value="' + escapeHTML(item.price) + '" placeholder="' + escapeHTML(t('menu.price')) + '" aria-label="' + escapeHTML(t('menu.price') + ' ' + number) + '">' +
-        '<button class="menu-remove" type="button" data-remove-item="' + index + '"' + (items.length === 1 ? ' disabled' : '') + ' aria-label="' + escapeHTML(t('menu.remove') + ' ' + number) + '">×</button>' +
+        '<input class="input" type="text" data-item-name="' + index + '">' +
+        '<input class="input menu-price" type="text" inputmode="decimal" data-item-price="' + index + '">' +
+        '<button class="menu-remove" type="button" data-remove-item="' + index + '"' + (items.length === 1 ? ' disabled' : '') + '>×</button>' +
         '</div>';
     }).join('');
 
     return '<div class="field field-full">' +
-      '<span class="label">' + escapeHTML(t('menu.items')) + '</span>' +
+      '<span class="label" data-role="menu-label"></span>' +
       '<div class="menu-rows">' + rows + '</div>' +
-      '<button class="btn-add" type="button" id="menu-add">' + escapeHTML(t('menu.add')) + '</button>' +
-      '<p class="hint">' + escapeHTML(t('menu.hint')) + '</p>' +
+      '<button class="btn-add" type="button" id="menu-add"></button>' +
+      '<p class="hint" data-role="menu-hint"></p>' +
       '</div>';
+  }
+
+  function fillMenu() {
+    var items = state.menu.items;
+    panel.querySelectorAll('[data-item-name]').forEach(function (input) {
+      var index = Number(input.getAttribute('data-item-name'));
+      var item = items[index] || { name: '', price: '' };
+      input.placeholder = t('menu.dish');
+      input.value = item.name == null ? '' : String(item.name);
+      input.setAttribute('aria-label', t('menu.dish') + ' ' + (index + 1));
+    });
+    panel.querySelectorAll('[data-item-price]').forEach(function (input) {
+      var index = Number(input.getAttribute('data-item-price'));
+      var item = items[index] || { name: '', price: '' };
+      input.placeholder = t('menu.price');
+      input.value = item.price == null ? '' : String(item.price);
+      input.setAttribute('aria-label', t('menu.price') + ' ' + (index + 1));
+    });
+    panel.querySelectorAll('[data-remove-item]').forEach(function (button) {
+      button.setAttribute('aria-label', t('menu.remove') + ' ' + (Number(button.getAttribute('data-remove-item')) + 1));
+    });
+    var label = panel.querySelector('[data-role="menu-label"]');
+    if (label) { label.textContent = t('menu.items'); }
+    var add = document.getElementById('menu-add');
+    if (add) { add.textContent = t('menu.add'); }
+    var hint = panel.querySelector('[data-role="menu-hint"]');
+    if (hint) { hint.textContent = t('menu.hint'); }
   }
 
   function renderPanel() {
     var tool = toolById(active);
-    var html = tool.fields.map(function (field) { return fieldHTML(tool, field); }).join('');
-    if (tool.custom === 'menu') { html += menuRowsHTML(); }
+    var shell = tool.fields.map(function (field) { return fieldShell(tool, field); }).join('');
+    if (tool.custom === 'menu') { shell += menuRowsShell(); }
 
-    panel.innerHTML = html || '<p class="hint">' + escapeHTML(t('status.empty')) + '</p>';
+    if (!shell) {
+      panel.textContent = '';
+      var empty = document.createElement('p');
+      empty.className = 'hint';
+      empty.textContent = t('status.empty');
+      panel.appendChild(empty);
+    } else {
+      panel.innerHTML = shell;
+      tool.fields.forEach(function (field) { fillField(tool, field); });
+      if (tool.custom === 'menu') { fillMenu(); }
+    }
     updateUrlCheck();
   }
 

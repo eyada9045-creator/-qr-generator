@@ -116,6 +116,25 @@
     <div class="tool-grid" id="tool-grid"></div>
   </section>
 
+<!-- new tools:start -->
+  <section class="wrap section" id="tools" aria-labelledby="tools-title">
+    <div class="section-head">
+      <h2 id="tools-title">More tools</h2>
+      <p>Batch codes and print-ready helpers. Same engine, same privacy: everything is made in your browser.</p>
+    </div>
+    <div class="tool-grid">
+      <a class="tool-card" href="/bulk-qr-code-generator">
+        <span class="t-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="9" height="9" rx="2"/><rect x="19" y="4" width="9" height="9" rx="2"/><rect x="4" y="19" width="9" height="9" rx="2"/><path d="M19 19h4v4h-4zM25 25h3M19 26h3v2"/></svg></span>
+        <span><span class="t-name">Bulk codes</span><span class="t-desc">Up to 100 codes, one ZIP</span></span>
+      </a>
+      <a class="tool-card" href="/framed-qr-code-generator">
+        <span class="t-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="4"/><path d="M10 10h5v5h-5zM18 10h4v4h-4zM10 18h4v4h-4z"/><path d="M9 25h14"/></svg></span>
+        <span><span class="t-name">Framed codes</span><span class="t-desc">Frame and &quot;Scan me&quot; text</span></span>
+      </a>
+    </div>
+  </section>
+  <!-- new tools:end -->
+
   <section class="wrap section workspace" id="workspace" aria-labelledby="tool-title">
     <div class="card panel-card">
       <div class="panel-head">
@@ -253,7 +272,7 @@
   <section class="wrap section" id="guides" aria-labelledby="guides-list-title">
     <div class="section-head">
       <h2 id="guides-list-title">QR code guides</h2>
-      <p>Fifteen practical guides: what to put in a code, how big to print it, and why a scan sometimes fails.</p>
+      <p>Eighteen practical guides: what to put in a code, how big to print it, and why a scan sometimes fails.</p>
     </div>
     <ul class="guide-list two-col">
       <li><a href="/guides/website-link-qr-code">QR codes for website links</a></li>
@@ -271,6 +290,9 @@
       <li><a href="/guides/are-qr-codes-safe">Are QR codes safe?</a></li>
       <li><a href="/guides/static-vs-dynamic-qr-codes">Static vs dynamic codes</a></li>
       <li><a href="/guides/why-qr-code-not-scanning">Why a QR code will not scan</a></li>
+      <li><a href="/guides/bulk-qr-codes">Bulk codes from one list</a></li>
+      <li><a href="/guides/framed-qr-code">Framing a QR code</a></li>
+      <li><a href="/guides/printable-qr-card">Printable QR cards</a></li>
     </ul>
     <p><a class="btn btn-ghost" href="/guides/">All guides</a></p>
   </section>
@@ -347,5 +369,6 @@
 <script src="js/qr-core.js"></script>
 <script src="js/app.js?v=13"></script>
 <script src="js/cookie.js"></script>
+<script defer src="/js/reader-paste.js"></script>
 </body>
 </html>

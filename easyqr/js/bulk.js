@@ -192,6 +192,11 @@
       });
   });
 
-  input.addEventListener('input', refresh);
+  /* A new list means the last download report no longer describes it, so the
+     status line is cleared before the count and the over-limit warning redraw. */
+  input.addEventListener('input', function () {
+    say('');
+    refresh();
+  });
   refresh();
 })();
