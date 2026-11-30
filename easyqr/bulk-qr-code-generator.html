@@ -95,7 +95,7 @@
 
 /* The reader's paste shortcut, printed under the drop zone label. */
 .reader-paste-hint { display: block; margin-top: .2rem; font-size: .8rem; color: var(--muted); }
-</style>
+</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many codes can I make at once?","acceptedAnswer":{"@type":"Answer","text":"One ZIP holds up to 100 codes. For a larger batch, download the first hundred, clear the box and paste the next hundred."}},{"@type":"Question","name":"Does each line have to be a link?","acceptedAnswer":{"@type":"Answer","text":"No. Any short piece of text works, such as a coupon word, a table number or an instruction. A line that looks like a web address should include https:// so phones offer to open it."}},{"@type":"Question","name":"Are my links uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The QR images and the ZIP are generated in your browser, and nothing is sent to a server."}},{"@type":"Question","name":"What ends up inside the ZIP?","acceptedAnswer":{"@type":"Answer","text":"One PNG per line at 600 by 600 pixels, plus a codes.txt sheet that maps each file name to its line."}}]}</script>
 </head>
 <body id="top" data-tool-page="tool" data-page-title="1" data-alt-href="/ar/bulk-qr-code">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -173,6 +173,68 @@ https://example.com/offer"></textarea>
   <section class="wrap section" aria-labelledby="links-title">
     <h2 id="links-title">Prefer one code at a time?</h2>
     <ul class="related"><li><a href="/text-qr-code-generator">Single link or text code</a></li><li><a href="/url-qr-code-generator">One-at-a-time link generator</a></li><li><a href="/guides/bulk-qr-codes">Bulk guide: how many codes per sheet</a></li></ul>
+  </section>
+
+  <section class="wrap section" aria-labelledby="what-title">
+    <h2 id="what-title">What a bulk QR generator is, and who needs one</h2>
+    <p>A bulk generator takes a list and gives back a matching set of QR codes, one code per line. Instead of
+    filling in a single-code form fifty times and renaming every download by hand, you paste the whole list once
+    and receive every code together in one ZIP file.</p>
+    <p>It is the tool for work that repeats. A shop with a different offer page for each branch, a restaurant
+    whose tables all open the same menu but want a code per table, an event where every badge carries its own
+    check-in address, a teacher giving five groups five different links: in all of these the codes differ only
+    in the address, and the addresses already sit in a column of a spreadsheet. Copying that column is the whole
+    job, and the batch is what saves the afternoon.</p>
+  </section>
+
+  <section class="wrap section" aria-labelledby="how-title">
+    <h2 id="how-title">How to use it</h2>
+    <ol class="guide-steps">
+      <li><strong>Build the list outside the tool.</strong> Keep it in a spreadsheet where you can sort, filter
+      and fix typos. One column is enough; the order of the rows becomes the order of the files.</li>
+      <li><strong>Clean the column before pasting.</strong> Trim stray spaces at the ends, remove blank rows and
+      make sure every line is either a full address starting with https:// or a plain piece of text. A missing
+      <code>https://</code> turns a link into text that phones will show but not open.</li>
+      <li><strong>Check the preview.</strong> The first three codes are shown at reading size. Scan one of them
+      with your own phone before you commit to the rest of the batch.</li>
+      <li><strong>Download the ZIP and keep the text sheet.</strong> The archive holds the PNG files and a
+      <code>codes.txt</code> pairing each file with its line. Without it, numbered files are hard to match back to
+      your rows.</li>
+    </ol>
+  </section>
+
+  <section class="wrap section" aria-labelledby="tips-title">
+    <h2 id="tips-title">Four practical tips</h2>
+    <h3>Print at 25 mm or wider</h3>
+    <p>Below about 20 mm a printed code depends on the printer more than on the file: home printers spread ink by
+    a fraction of a millimetre, enough to blur the small modules. On A4 with 12 mm margins, 25 mm codes fit seven
+    across and nine down.</p>
+    <h3>Keep the dark-on-light rule</h3>
+    <p>Black on white scans fastest. If your brand needs colour, keep the modules very dark and the background
+    very light, and never invert the code: white on dark fails on many phones in low light.</p>
+    <h3>Test three, not one</h3>
+    <p>Scan the first code, one from the middle and the last. They were made the same way, so if those three read,
+    the rest will too.</p>
+  </section>
+
+  <section class="wrap section" aria-labelledby="faq-title">
+    <h2 id="faq-title">Questions people ask</h2>
+    <h3>How many codes can I make at once?</h3>
+    <p>One ZIP holds up to 100 codes. For more, download the first hundred, clear the box and paste the next.</p>
+    <h3>Does each line have to be a link?</h3>
+    <p>No. Coupon words, table numbers and instructions all work. A line that looks like a web address should
+    include <code>https://</code> so phones offer to open it.</p>
+    <h3>Are my links uploaded anywhere?</h3>
+    <p>No. The images and the ZIP are made inside your browser, so nothing is sent to a server.</p>
+    <h3>What ends up inside the ZIP?</h3>
+    <p>One PNG per line at 600 by 600 pixels, plus the <code>codes.txt</code> sheet. That size prints well at 25
+    to 40 mm.</p>
+  </section>
+
+  <section class="wrap section" aria-labelledby="more-title">
+    <h2 id="more-title">Where to go next</h2>
+    <p>For sheet layout, read <a href="/guides/bulk-qr-codes">the bulk guide</a>. For two or three codes,
+    <a href="/url-qr-code-generator">the single link generator</a> is quicker.</p>
   </section>
 </main>
 

@@ -27,7 +27,9 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "easyqr"
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from build_site import SITE_ORIGIN as BASE  # the site URL lives in one place
+from deep_content import GUIDE_DEEP, TOOL_DEEP, faq_ld  # long-form sections, kept in one file
 
 TODAY = datetime.date.today().isoformat()
 
@@ -356,7 +358,7 @@ def bulk_main(c):
     <h2 id="links-title">{html.escape(c["links_title"])}</h2>
     <ul class="related">{related_html(c["links"])}</ul>
   </section>
-</main>
+{c.get("deep", "")}</main>
 
 '''
 
@@ -425,7 +427,7 @@ def frame_main(c):
     <h2 id="links-title">{html.escape(c["links_title"])}</h2>
     <ul class="related">{related_html(c["links"])}</ul>
   </section>
-</main>
+{c.get("deep", "")}</main>
 
 '''
 
@@ -679,10 +681,10 @@ PAGES = [
 ]
 
 GUIDES = [
-    {"tool": BULK, "cfg": GUIDE,
+    {"key": "bulk", "tool": BULK, "cfg": GUIDE,
      "body": {"en": BULK_GUIDE_EN, "ar": BULK_GUIDE_AR},
      "label": {"en": "Open the bulk generator", "ar": "افتح المولد بالجملة"}},
-    {"tool": FRAME, "cfg": FRAME_GUIDE,
+    {"key": "frame", "tool": FRAME, "cfg": FRAME_GUIDE,
      "body": {"en": FRAME_GUIDE_EN, "ar": FRAME_GUIDE_AR},
      "label": {"en": "Open the framed QR generator", "ar": "افتح مولد الرموز المؤطرة"}},
 ]
@@ -692,8 +694,11 @@ def main():
     written = []
     for key, cfg, builder in PAGES:
         for lang in ("en", "ar"):
-            c = cfg[lang]
+            c = dict(cfg[lang])
+            deep = TOOL_DEEP.get((key, lang), {})
+            c["deep"] = deep.get("html", "")
             page = shell(lang, "tool", c["slugs"], c["title"], c["desc"], builder(c),
+                         extra_head=faq_ld(deep["faq"]) if deep.get("faq") else "",
                          scripts=c["script"])
             out = SRC / ((c["slugs"]["en"] if lang == "en" else c["slugs"]["ar"]).lstrip("/") + ".html")
             out.parent.mkdir(parents=True, exist_ok=True)
@@ -704,10 +709,13 @@ def main():
         for lang in ("en", "ar"):
             c = guide["cfg"][lang]
             tool_href = guide["tool"][lang]["slugs"][lang]
+            deep = GUIDE_DEEP.get((guide["key"], lang), {})
             page = shell(lang, "guide", c["slugs"], c["title"], c["desc"],
-                         guide_main(c, tool_href, guide["label"][lang], guide["body"][lang],
+                         guide_main(c, tool_href, guide["label"][lang],
+                                    guide["body"][lang] + deep.get("html", ""),
                                     "/guides/" if lang == "en" else "/ar/guides/",
-                                    "/" if lang == "en" else "/ar/"))
+                                    "/" if lang == "en" else "/ar/"),
+                         extra_head=faq_ld(deep["faq"]) if deep.get("faq") else "")
             out = SRC / ((c["slugs"]["en"] if lang == "en" else c["slugs"]["ar"]).lstrip("/") + ".html")
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(page, encoding="utf-8")

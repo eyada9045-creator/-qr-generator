@@ -95,7 +95,7 @@
 
 /* The reader's paste shortcut, printed under the drop zone label. */
 .reader-paste-hint { display: block; margin-top: .2rem; font-size: .8rem; color: var(--muted); }
-</style>
+</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the frame stop the code from scanning?","acceptedAnswer":{"@type":"Answer","text":"Not when it sits outside the white margin around the pattern. Problems start when a border, a photo or a caption covers that margin or overlaps the code."}},{"@type":"Question","name":"PNG or SVG, which should I take?","acceptedAnswer":{"@type":"Answer","text":"PNG is ready to print at a known size and opens anywhere. SVG is vector, so it stays sharp at any size and suits a print shop, a banner or a designer."}},{"@type":"Question","name":"Can I put my logo in the middle?","acceptedAnswer":{"@type":"Answer","text":"It is possible with codes built to tolerate it, but covering the pattern is the most common way to break a printed code. The frame lets you add branding without doing that."}},{"@type":"Question","name":"Can the text be in Arabic?","acceptedAnswer":{"@type":"Answer","text":"Yes. Arabic, English and mixed text all render inside the frame while the code itself stays unchanged."}}]}</script>
 </head>
 <body id="top" data-tool-page="tool" data-page-title="1" data-alt-href="/ar/framed-qr-code">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -185,6 +185,67 @@
   <section class="wrap section" aria-labelledby="links-title">
     <h2 id="links-title">Related tools</h2>
     <ul class="related"><li><a href="/text-qr-code-generator">Same code without a frame</a></li><li><a href="/guides/printed-qr-code-size-contrast-quiet-zone">How big a printed code should be</a></li><li><a href="/guides/framed-qr-code">Framed codes: guide</a></li></ul>
+  </section>
+
+  <section class="wrap section" aria-labelledby="what-title">
+    <h2 id="what-title">What a framed code is for</h2>
+    <p>A framed code is a QR code with a border and a short line of text around it. The frame does two jobs the
+    pattern cannot: it tells a stranger what the code is for, and it makes the code look like part of your
+    material rather than a sticker dropped on it.</p>
+    <p>These are pages that have to work without an explanation. A café puts a code on the table and a guest has to
+    see at a glance that scanning opens the menu. A market stall prints a code for its payment page, a salon
+    leaves a booking link at the desk, a club pins a sign-up code to a noticeboard. In each case the frame carries
+    the words that make the code self-explanatory, and it stays outside the white margin scanners rely on.</p>
+  </section>
+
+  <section class="wrap section" aria-labelledby="how-title">
+    <h2 id="how-title">How to use it</h2>
+    <ol class="guide-steps">
+      <li><strong>Decide what the code opens.</strong> A menu page, a booking form, a payment link or a short
+      piece of text. Paste it in the first field, keeping the address as short as you can.</li>
+      <li><strong>Write the call to action.</strong> Three or four words: Scan for the menu, Order here, Join our
+      Wi-Fi. It is read at arm's length, so long sentences disappear.</li>
+      <li><strong>Pick a frame.</strong> A bar below the code is safest for print, a bar above suits posters read
+      from below, a thin outline is quiet, and the split panel gives more room for text.</li>
+      <li><strong>Choose the file.</strong> Download the PNG when you will print it yourself at a fixed size. Take
+      the SVG when a designer or a print shop will scale it, or when the code has to go on a large banner.</li>
+    </ol>
+  </section>
+
+  <section class="wrap section" aria-labelledby="tips-title">
+    <h2 id="tips-title">Practical tips</h2>
+    <h3>Let the code be the largest thing</h3>
+    <p>On a table card the pattern should be 30 mm wide or more, and 50 mm and up for anything read from over a
+    metre. If the frame is louder than the code, people photograph the frame and never scan.</p>
+    <h3>Keep contrast in both parts</h3>
+    <p>Dark text on a light bar, dark modules on a light background. A pale teal caption on white looks elegant on
+    screen and vanishes in a dim room; give the caption the contrast you would give body text.</p>
+    <h3>Test on paper, at the real size</h3>
+    <p>A code that fills your monitor can be too small once printed at 40 mm. Print one copy on the real paper,
+    put it where it will live, and scan from the distance a customer would.</p>
+  </section>
+
+  <section class="wrap section" aria-labelledby="faq-title">
+    <h2 id="faq-title">Questions people ask</h2>
+    <h3>Does the frame stop the code from scanning?</h3>
+    <p>Not when it sits outside the white margin. Problems start when a border, photo or caption covers that
+    margin or overlaps the pattern.</p>
+    <h3>PNG or SVG, which should I take?</h3>
+    <p>PNG prints at a known size and opens anywhere. SVG is vector, so it stays sharp at any size and suits a
+    print shop, a banner or a designer.</p>
+    <h3>Can I put my logo in the middle?</h3>
+    <p>Possible with codes built to tolerate it, but it is the most common way to break a printed code. The frame
+    exists so you never have to cover the pattern.</p>
+    <h3>Can the text be in Arabic?</h3>
+    <p>Yes. Arabic, English and mixed text all render inside the frame, and the layout keeps the code itself
+    untouched.</p>
+  </section>
+
+  <section class="wrap section" aria-labelledby="more-title">
+    <h2 id="more-title">Where to go next</h2>
+    <p>For the reasoning behind the margins, read
+    <a href="/guides/framed-qr-code">how to frame a QR code without breaking it</a>; if you only need the bare
+    pattern, the <a href="/text-qr-code-generator">text and link generator</a> gives you the code on its own.</p>
   </section>
 </main>
 

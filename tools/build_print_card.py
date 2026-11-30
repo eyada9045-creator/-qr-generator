@@ -22,6 +22,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 from build_new_tools import (END, ROOT as PROJECT, SRC,  # noqa: E402
                              guide_main, shell, sitemap_add)
+from deep_content import GUIDE_DEEP, TOOL_DEEP, faq_ld  # noqa: E402
 
 
 PRINT = {
@@ -230,7 +231,7 @@ def print_main(c):
     <h2 id="links-title">{html.escape(c["links_title"])}</h2>
     <ul class="related">{links}</ul>
   </section>
-</main>
+{c.get("deep", "")}</main>
 
 '''
 
@@ -334,22 +335,26 @@ def add_reader_paste():
 def main():
     written = []
     for lang in ("en", "ar"):
-        c = PRINT[lang]
+        c = dict(PRINT[lang])
+        c["deep"] = TOOL_DEEP.get(("printable", lang), {}).get("html", "")
         page = shell(lang, "tool", c["slugs"], c["title"], c["desc"], print_main(c),
+                     extra_head=faq_ld(TOOL_DEEP[("printable", lang)]["faq"]),
                      scripts=c["script"])
         out = SRC / ((c["slugs"]["en"] if lang == "en" else c["slugs"]["ar"]).lstrip("/") + ".html")
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(page, encoding="utf-8")
         written.append(out.relative_to(PROJECT))
 
-    bodies = {"en": PRINT_GUIDE_EN, "ar": PRINT_GUIDE_AR}
+    bodies = {"en": PRINT_GUIDE_EN + GUIDE_DEEP[("printable", "en")]["html"],
+              "ar": PRINT_GUIDE_AR + GUIDE_DEEP[("printable", "ar")]["html"]}
     labels = {"en": "Open the printable card maker", "ar": "افتح صانع البطاقات للطباعة"}
     for lang in ("en", "ar"):
         c = PRINT_GUIDE[lang]
         page = shell(lang, "guide", c["slugs"], c["title"], c["desc"],
                      guide_main(c, PRINT[lang]["slugs"][lang], labels[lang], bodies[lang],
                                 "/guides/" if lang == "en" else "/ar/guides/",
-                                "/" if lang == "en" else "/ar/"))
+                                "/" if lang == "en" else "/ar/"),
+                     extra_head=faq_ld(GUIDE_DEEP[("printable", lang)]["faq"]))
         out = SRC / ((c["slugs"]["en"] if lang == "en" else c["slugs"]["ar"]).lstrip("/") + ".html")
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(page, encoding="utf-8")
