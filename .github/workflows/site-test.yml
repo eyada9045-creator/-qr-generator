@@ -44,8 +44,14 @@ jobs:
       - name: Install test dependencies
         run: npm ci
 
+      # The apt output is enormous; keep it out of the log unless it fails.
       - name: Install Chromium for Playwright
-        run: npx playwright install --with-deps chromium
+        run: |
+          if ! npx playwright install --with-deps chromium > "$RUNNER_TEMP/playwright-install.log" 2>&1; then
+            tail -60 "$RUNNER_TEMP/playwright-install.log"
+            exit 1
+          fi
+          echo "Chromium installed."
 
       - name: Run the smoke tests
         run: npx playwright test
