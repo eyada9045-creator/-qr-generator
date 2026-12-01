@@ -1,15 +1,15 @@
 /* Builds the Y4M video that Chromium's fake camera plays during the reader test.
 
    Chromium can be told to use a file instead of a webcam
-   (--use-file-for-fake-video-capture), but the file has to be raw Y4M. We make a
-   PNG of a QR code with the `qrcode` package, then turn it into a short looping
-   video: ffmpeg is used when it is installed (it is on the GitHub runners), and
-   a small pure-Node Y4M writer is used as a fallback so the suite also runs on
-   machines without ffmpeg. */
+   (--use-file-for-fake-video-capture), but the file has to be raw Y4M. We start
+   from a small PNG of a QR code (helpers/reader-qr.png, which encodes READER_TEXT
+   in helpers/fixtures.js), then turn it into a short looping video: ffmpeg is
+   used when it is installed (it is on the GitHub runners), and a small
+   pure-Node Y4M writer is used as a fallback so the suite also runs on machines
+   without ffmpeg. */
 const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
-const QRCode = require('qrcode');
 const { PNG } = require('pngjs');
 
 const FRAME_WIDTH = 640;
@@ -18,19 +18,13 @@ const QR_SIZE = 480;
 const FPS = 10;
 const SECONDS = 2;
 
+const qrImagePath = path.join(__dirname, 'reader-qr.png');
 const cacheDir = path.join(__dirname, '..', '.cache');
 const fakeCameraVideoPath = path.join(cacheDir, 'qr-camera.y4m');
 
-async function buildFakeCameraVideo(text) {
+async function buildFakeCameraVideo() {
   fs.mkdirSync(cacheDir, { recursive: true });
-
-  const png = await QRCode.toBuffer(text, {
-    type: 'png',
-    width: QR_SIZE,
-    margin: 2,
-    errorCorrectionLevel: 'M',
-    color: { dark: '#000000ff', light: '#ffffffff' },
-  });
+  const png = fs.readFileSync(qrImagePath);
 
   if (renderWithFfmpeg(png)) {
     return fakeCameraVideoPath;
