@@ -1,0 +1,19 @@
+{
+  "name": "qr-generator-site-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright smoke tests for the live QR Generator site. Kept in tests/ on purpose: the site build installs only the root package.json, so Cloudflare Pages keeps deploying exactly as before.",
+  "license": "UNLICENSED",
+  "scripts": {
+    "test": "playwright test",
+    "test:desktop": "playwright test --project=desktop-chromium",
+    "test:android": "playwright test --project=android-pixel7",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "jsqr": "^1.4.0",
+    "pngjs": "^7.0.0",
+    "qrcode": "^1.5.4"
+  }
+}
