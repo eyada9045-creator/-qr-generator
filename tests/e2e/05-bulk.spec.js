@@ -1,5 +1,8 @@
 /* The bulk page turns a list of lines into one ZIP of PNG files. Three real
-   lines plus a blank line should give three codes, not four failures. */
+   lines plus a blank line should give three codes, not four failures.
+
+   The archive also carries a small codes.txt listing, so the check counts the
+   PNG entries and only allows that text file next to them. */
 const fs = require('fs');
 const { test, expect } = require('@playwright/test');
 const { downloadFrom } = require('../helpers/page-utils');
@@ -25,8 +28,12 @@ for (const testCase of CASES) {
 
     const entries = zipEntryNames(fs.readFileSync(download.file));
     const pngs = entries.filter((name) => /\.png$/i.test(name));
+    const extras = entries.filter((name) => !/\.png$/i.test(name));
 
-    expect(entries.length, `ZIP entries: ${entries.join(', ')}`).toBe(3);
     expect(pngs.length, `ZIP PNGs: ${entries.join(', ')}`).toBe(3);
+    expect(
+      extras.filter((name) => !/\.txt$/i.test(name)),
+      `unexpected extra ZIP entries: ${entries.join(', ')}`,
+    ).toEqual([]);
   });
 }
