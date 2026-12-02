@@ -118,6 +118,30 @@ CONSENT_DEFAULTS = (
     "</script>"
 )
 HEAD = re.compile(r"<head[^>]*>", re.I)
+CHARSET_META = re.compile(r'<meta charset="[^"]*">', re.I)
+
+# Google AdSense site verification. Declared once here, next to the other head
+# extras, so every page - the hand-written ones and the generated generators
+# and guides, English and Arabic - carries the tag inside <head>, and no page
+# can ever end up with a second copy.
+ADSENSE_TAG = '<meta name="google-adsense-account" content="ca-pub-7977763391059806">'
+
+
+def add_adsense_tag(page: pathlib.Path) -> bool:
+    """Put the AdSense verification tag in <head> once. Existing tag = no-op."""
+    text = page.read_text(encoding="utf-8")
+    if ADSENSE_TAG in text:
+        return False
+    if CHARSET_META.search(text):
+        updated = CHARSET_META.sub(lambda m: m.group(0) + "\n" + ADSENSE_TAG,
+                                   text, count=1)
+    else:
+        updated, found = HEAD.subn(lambda m: m.group(0) + "\n" + ADSENSE_TAG,
+                                   text, count=1)
+        if not found:
+            return False
+    page.write_text(updated, encoding="utf-8")
+    return True
 
 
 def add_consent_default(page: pathlib.Path) -> bool:
@@ -297,6 +321,10 @@ def main() -> None:
     theme_href = "/" + assets["js/theme.js"]
     extras = sum(1 for page in html_files if add_head_extras(page, theme_href))
     print(f"  theme, icons and og:image added to {extras} pages")
+
+    # 3a-ter. Google AdSense account verification, in every page head.
+    verified = sum(1 for page in html_files if add_adsense_tag(page))
+    print(f"  AdSense verification tag added to {verified} pages")
 
     # 3b. Every footer links to the Terms of Service. Adding it here, rather
     #     than in 80-odd page templates, keeps the hand-written pages and the
