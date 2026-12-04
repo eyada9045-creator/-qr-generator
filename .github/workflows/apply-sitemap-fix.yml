@@ -1,8 +1,9 @@
 name: Apply reviewed sitemap fix
 
 # One-off publisher: applies the reviewed sitemap element-order fix to main,
-# regenerates the sitemap with the real production build, and pushes. The
-# workflow lives on this branch only, so nothing extra lands in main.
+# regenerates the sitemap with the real production build, runs the static
+# audit, and pushes. This workflow lives on the helper branch only, so nothing
+# extra lands in main.
 on:
   push:
     branches: [freebuff/sitemap-fix]
@@ -26,36 +27,38 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Apply the reviewed edits
+      - name: Fetch the reviewed patch script
         run: |
-          cat > /tmp/apply_sitemap_fix.py <<'PY'
-          import pathlib, sys
+          git fetch --no-tags origin freebuff/sitemap-fix
+          git show origin/freebuff/sitemap-fix:freebuff-apply-sitemap-fix.py > /tmp/apply.py
+          sha1sum /tmp/apply.py
+          echo 'expected blob sha1: f5bbf1cb3b3c81e63cba28f6be5b5e8ed5e5ff1b'
 
-          root = pathlib.Path('.')
+      - name: Apply the reviewed edits
+        run: python3 /tmp/apply.py
 
-          def edit(path, pairs):
-              p = root / path
-              text = p.read_text(encoding='utf-8')
-              for old, new in pairs:
-                  n = text.count(old)
-                  if n != 1:
-                      sys.exit('%s: expected 1 match, found %d for %r' % (path, n, old[:70]))
-                  text = text.replace(old, new)
-              p.write_text(text, encoding='utf-8')
-              print('patched', path)
+      - name: Install build dependencies
+        run: npm ci
 
-          # 1. tools/build_new_tools.py: emit lastmod/changefreq/priority before
-          #    the xhtml:link alternates, as the sitemap schema requires.
-          old_block = r'''            blocks.append(
-                          "  <url>\\n    <loc>%s%s</loc>\\n"
-                          '    <xhtml:link rel="alternate" hreflang="en" href="%s%s"/>\\n'
-                          '    <xhtml:link rel="alternate" hreflang="ar" href="%s%s"/>\\n'
-                          '    <xhtml:link rel="alternate" hreflang="x-default" href="%s%s"/>\\n'
-                          "    <lastmod>%s</lastmod>\\n    <changefreq>monthly</changefreq>\\n"
-                          "    <priority>%s</priority>\\n  </url>\\n"
-                          % (BASE, slug, BASE, en_slug, BASE, ar_slug, BASE, en_slug, TODAY, priority))'''
+      - name: Production build
+        run: npm run build
 
-          edit('tools/build_new_tools.py', [])
-          print('placeholder')
-          PY
-          echo 'placeholder step'
+      - name: Static audit must pass
+        run: |
+          set -o pipefail
+          python3 tests/static_audit.py | tee /tmp/audit.log
+          grep -q '  0 failures' /tmp/audit.log
+
+      - name: Check the regenerated sitemap
+        run: |
+          python3 -c "import xml.etree.ElementTree as ET; r=ET.parse('easyqr/sitemap.xml').getroot(); n='{http://www.sitemaps.org/schemas/sitemap/0.9}'; u=r.findall(n+'url'); print('entries', len(u)); assert len(u)==94, len(u)"
+          grep -c '<loc>' easyqr/sitemap.xml
+
+      - name: Commit and push to main
+        run: |
+          git config user.name "eyada9045-creator"
+          git config user.email "eyada9045@gmail.com"
+          git add .tools/build_generators.py pages-config/_headers tests/static_audit.py tools/build_new_tools.py easyqr/sitemap.xml
+          git diff --cached --stat
+          git commit -m "Fix sitemap element order so Google can read the file" -m "The generator tools wrote each <url> entry with the xhtml:link hreflang alternates before lastmod/changefreq/priority, but the sitemap schema declares those children as an ordered sequence (loc, lastmod, changefreq, priority, then extension elements). Search Console rejected the whole file with 'Sitemap could not be read' and discovered zero pages, while the file itself still served 200 as application/xml." -m "Reorder sitemap_add(), regenerate easyqr/sitemap.xml, resolve directory paths to index.html so their lastmod is the real edit date, pin the sitemap Content-Type in _headers, and add a schema-order check to the static audit so the mistake cannot come back silently." -m "Generated with Codebuff" -m "Co-Authored-By: Codebuff <noreply@codebuff.com>"
+          git push origin HEAD:main
