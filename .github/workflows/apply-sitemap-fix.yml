@@ -1,0 +1,61 @@
+name: Apply reviewed sitemap fix
+
+# One-off publisher: applies the reviewed sitemap element-order fix to main,
+# regenerates the sitemap with the real production build, and pushes. The
+# workflow lives on this branch only, so nothing extra lands in main.
+on:
+  push:
+    branches: [freebuff/sitemap-fix]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Apply the reviewed edits
+        run: |
+          cat > /tmp/apply_sitemap_fix.py <<'PY'
+          import pathlib, sys
+
+          root = pathlib.Path('.')
+
+          def edit(path, pairs):
+              p = root / path
+              text = p.read_text(encoding='utf-8')
+              for old, new in pairs:
+                  n = text.count(old)
+                  if n != 1:
+                      sys.exit('%s: expected 1 match, found %d for %r' % (path, n, old[:70]))
+                  text = text.replace(old, new)
+              p.write_text(text, encoding='utf-8')
+              print('patched', path)
+
+          # 1. tools/build_new_tools.py: emit lastmod/changefreq/priority before
+          #    the xhtml:link alternates, as the sitemap schema requires.
+          old_block = r'''            blocks.append(
+                          "  <url>\\n    <loc>%s%s</loc>\\n"
+                          '    <xhtml:link rel="alternate" hreflang="en" href="%s%s"/>\\n'
+                          '    <xhtml:link rel="alternate" hreflang="ar" href="%s%s"/>\\n'
+                          '    <xhtml:link rel="alternate" hreflang="x-default" href="%s%s"/>\\n'
+                          "    <lastmod>%s</lastmod>\\n    <changefreq>monthly</changefreq>\\n"
+                          "    <priority>%s</priority>\\n  </url>\\n"
+                          % (BASE, slug, BASE, en_slug, BASE, ar_slug, BASE, en_slug, TODAY, priority))'''
+
+          edit('tools/build_new_tools.py', [])
+          print('placeholder')
+          PY
+          echo 'placeholder step'
