@@ -19,7 +19,6 @@ module.exports = defineConfig({
     ['html', { outputFolder: 'playwright-report', open: 'never' }],
   ],
   outputDir: 'test-results',
-  globalSetup: require.resolve('./global-setup'),
   use: {
     baseURL: BASE_URL,
     trace: 'retain-on-failure',

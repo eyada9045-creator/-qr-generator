@@ -13,19 +13,6 @@
   }
 
   var QUIET = 4;
-  var TAU = Math.PI * 2;
-
-  var DOTS = [
-    { id: 'square', label: 'Square' },
-    { id: 'rounded', label: 'Rounded' },
-    { id: 'dots', label: 'Soft' }
-  ];
-
-  var CORNERS = [
-    { id: 'square', label: 'Square' },
-    { id: 'rounded', label: 'Rounded' },
-    { id: 'circle', label: 'Circle' }
-  ];
 
   var PRESETS = [
     { id: 'teal', label: 'Teal', fg: '#0f766e', bg: '#ffffff' },
@@ -47,11 +34,8 @@
     return {
       fg: (overrides && overrides.fg) || '#1a73e8',
       bg: (overrides && overrides.bg) || '#ffffff',
-      dot: (overrides && overrides.dot) || 'square',
-      corner: (overrides && overrides.corner) || 'square',
       logo: (overrides && overrides.logo) || null,
-      logoScale: (overrides && overrides.logoScale) || 0.19,
-      dotRadius: (overrides && overrides.dotRadius != null) ? overrides.dotRadius : 0.34
+      logoScale: (overrides && overrides.logoScale) || 0.19
     };
   }
 
@@ -69,8 +53,9 @@
     return { size: size, matrix: matrix };
   }
 
-  // The three 7x7 finder patterns are drawn separately so their style can
-  // change without touching the data modules.
+  // The three 7x7 finder patterns are drawn separately from the data modules.
+  // Both are always plain squares: no dot or corner styling, so every code is
+  // the standard shape a scanner expects.
   function inFinder(r, c, n) {
     return (r < 7 && c < 7) || (r < 7 && c >= n - 7) || (r >= n - 7 && c < 7);
   }
@@ -120,25 +105,11 @@
     ctx.fill();
   }
 
-  function fillCircle(ctx, cx, cy, r, color) {
-    ctx.fillStyle = color;
-    ctx.beginPath();
-    ctx.arc(cx, cy, r, 0, TAU);
-    ctx.fill();
-  }
-
-  function drawFinder(ctx, x, y, s, style, fg, bg) {
+  function drawFinder(ctx, x, y, s, fg, bg) {
     var full = 7 * s;
-    if (style === 'circle') {
-      fillCircle(ctx, x + full / 2, y + full / 2, full / 2, fg);
-      fillCircle(ctx, x + full / 2, y + full / 2, s * 2.5, bg);
-      fillCircle(ctx, x + full / 2, y + full / 2, s * 1.5, fg);
-      return;
-    }
-    var radius = style === 'rounded' ? s * 2.1 : 0;
-    fillRoundRect(ctx, x, y, full, full, radius, fg);
-    fillRoundRect(ctx, x + s, y + s, 5 * s, 5 * s, radius * 0.6, bg);
-    fillRoundRect(ctx, x + 2 * s, y + 2 * s, 3 * s, 3 * s, radius * 0.35, fg);
+    fillRoundRect(ctx, x, y, full, full, 0, fg);
+    fillRoundRect(ctx, x + s, y + s, 5 * s, 5 * s, 0, bg);
+    fillRoundRect(ctx, x + 2 * s, y + 2 * s, 3 * s, 3 * s, 0, fg);
   }
 
   // Snaps the plate to whole modules so no half-covered modules (and, with the
@@ -194,20 +165,14 @@
         if (!prep.matrix[r][c] || inFinder(r, c, n)) { continue; }
         var x = off + c * scale;
         var y = off + r * scale;
-        if (o.dot === 'dots') {
-          roundRectPath(ctx, x, y, scale, scale, scale * o.dotRadius);
-        } else if (o.dot === 'rounded') {
-          roundRectPath(ctx, x, y, scale, scale, scale * 0.24);
-        } else {
-          ctx.rect(x, y, scale, scale);
-        }
+        ctx.rect(x, y, scale, scale);
       }
     }
     ctx.fill();
 
     var corners = [[0, 0], [n - 7, 0], [0, n - 7]];
     for (var i = 0; i < corners.length; i++) {
-      drawFinder(ctx, off + corners[i][0] * scale, off + corners[i][1] * scale, scale, o.corner, o.fg, o.bg);
+      drawFinder(ctx, off + corners[i][0] * scale, off + corners[i][1] * scale, scale, o.fg, o.bg);
     }
 
     if (prep.logo) { drawLogo(ctx, px, prep.logo, o.bg, o.logoScale, scale, off); }
@@ -224,19 +189,11 @@
     return '<rect x="' + num(x) + '" y="' + num(y) + '" width="' + num(w) + '" height="' + num(h) + '"' + rounded + ' fill="' + fill + '"/>';
   }
 
-  function svgFinder(x, y, s, style, fg, bg) {
+  function svgFinder(x, y, s, fg, bg) {
     var full = 7 * s;
-    if (style === 'circle') {
-      var cx = x + full / 2;
-      var cy = y + full / 2;
-      return '<circle cx="' + num(cx) + '" cy="' + num(cy) + '" r="' + num(full / 2) + '" fill="' + fg + '"/>' +
-        '<circle cx="' + num(cx) + '" cy="' + num(cy) + '" r="' + num(s * 2.5) + '" fill="' + bg + '"/>' +
-        '<circle cx="' + num(cx) + '" cy="' + num(cy) + '" r="' + num(s * 1.5) + '" fill="' + fg + '"/>';
-    }
-    var radius = style === 'rounded' ? s * 2.1 : 0;
-    return svgRect(x, y, full, full, radius, fg) +
-      svgRect(x + s, y + s, 5 * s, 5 * s, radius * 0.6, bg) +
-      svgRect(x + 2 * s, y + 2 * s, 3 * s, 3 * s, radius * 0.35, fg);
+    return svgRect(x, y, full, full, 0, fg) +
+      svgRect(x + s, y + s, 5 * s, 5 * s, 0, bg) +
+      svgRect(x + 2 * s, y + 2 * s, 3 * s, 3 * s, 0, fg);
   }
 
   function escapeAttr(value) {
@@ -258,30 +215,18 @@
     parts.push('<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="' + px + '" height="' + px + '" viewBox="0 0 ' + px + ' ' + px + '">');
     parts.push('<rect width="' + px + '" height="' + px + '" fill="' + o.bg + '"/>');
 
-    if (o.dot === 'dots') {
-      parts.push('<g fill="' + o.fg + '">');
-      for (var r0 = 0; r0 < n; r0++) {
-        for (var c0 = 0; c0 < n; c0++) {
-          if (!prep.matrix[r0][c0] || inFinder(r0, c0, n)) { continue; }
-          parts.push(svgRect(off + c0 * scale, off + r0 * scale, scale, scale, scale * o.dotRadius, o.fg));
-        }
+    parts.push('<g fill="' + o.fg + '">');
+    for (var r0 = 0; r0 < n; r0++) {
+      for (var c0 = 0; c0 < n; c0++) {
+        if (!prep.matrix[r0][c0] || inFinder(r0, c0, n)) { continue; }
+        parts.push(svgRect(off + c0 * scale, off + r0 * scale, scale, scale, 0, o.fg));
       }
-      parts.push('</g>');
-    } else {
-      parts.push('<g fill="' + o.fg + '">');
-      var radius = o.dot === 'rounded' ? scale * 0.24 : 0;
-      for (var r2 = 0; r2 < n; r2++) {
-        for (var c2 = 0; c2 < n; c2++) {
-          if (!prep.matrix[r2][c2] || inFinder(r2, c2, n)) { continue; }
-          parts.push(svgRect(off + c2 * scale, off + r2 * scale, scale, scale, radius, o.fg));
-        }
-      }
-      parts.push('</g>');
+    parts.push('</g>');
     }
 
     var corners = [[0, 0], [n - 7, 0], [0, n - 7]];
     for (var i = 0; i < corners.length; i++) {
-      parts.push(svgFinder(off + corners[i][0] * scale, off + corners[i][1] * scale, scale, o.corner, o.fg, o.bg));
+      parts.push(svgFinder(off + corners[i][0] * scale, off + corners[i][1] * scale, scale, o.fg, o.bg));
     }
 
     if (prep.logo && prep.logo.href) {
@@ -418,8 +363,6 @@
     toPDF: toPDF,
     download: download,
     contrastRatio: contrastRatio,
-    DOTS: DOTS,
-    CORNERS: CORNERS,
     PRESETS: PRESETS,
     QUIET: QUIET
   };

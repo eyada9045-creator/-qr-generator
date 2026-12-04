@@ -1,6 +1,6 @@
 /* Shared values used by more than one spec. */
 
-// The text encoded into the QR code the fake camera "sees".
+// The text encoded in helpers/reader-qr.png, the image uploaded to the reader.
 const READER_TEXT = 'https://example.com/reader-smoke-test';
 
 // Text used for the PNG decode check (ASCII and Arabic).

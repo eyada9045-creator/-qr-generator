@@ -1,35 +1,53 @@
-/* The in-browser QR reader, driven by a fake camera.
-
-   Chromium is started with a fake video device whose "camera feed" is a short
-   Y4M clip of a known QR code, built in global setup (with ffmpeg when it is
-   available). Camera permission is granted, so the test only has to press
-   "Start camera" and wait for the decoded text. */
+/* The reader works from an uploaded image: there is no camera mode. */
+const path = require('path');
 const { test, expect } = require('@playwright/test');
-const { fakeCameraVideoPath } = require('../helpers/fake-camera');
 const { READER_TEXT } = require('../helpers/fixtures');
 
-// Top-level, because launch options cannot be set inside a describe group.
-test.use({
-  launchOptions: {
-    args: [
-      '--use-fake-device-for-media-stream',
-      '--use-fake-ui-for-media-stream',
-      `--use-file-for-fake-video-capture=${fakeCameraVideoPath}`,
-    ],
-  },
-  permissions: ['camera'],
-});
+const PNG_PATH = path.join(__dirname, '..', 'helpers', 'reader-qr.png');
 
-test('reader decodes the QR code shown to the camera', async ({ page, isMobile }) => {
-  test.skip(isMobile, 'the fake camera device only makes sense in the desktop project');
+test.describe('QR reader - image upload only', () => {
+  test('decodes an uploaded image and copies the result', async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.goto('/');
+    const reader = page.locator('#reader');
+    await reader.scrollIntoViewIfNeeded();
+    await expect(reader).toContainText('No camera access is requested');
+    await page.locator('#reader-file').setInputFiles(PNG_PATH);
+    await expect(page.locator('#reader-text')).toHaveValue(READER_TEXT);
+    await page.locator('#reader-copy').click();
+    await expect(page.locator('#reader-status')).toContainText('Result copied.');
+  });
 
-  await page.goto('/');
+  test('asks for no camera access and shows no camera controls', async ({ page }) => {
+    await page.addInitScript(() => {
+      window.__cameraCalls = 0;
+      if (navigator.mediaDevices) {
+        navigator.mediaDevices.getUserMedia = function () {
+          window.__cameraCalls += 1;
+          return Promise.reject(new Error('no camera expected'));
+        };
+      }
+    });
+    await page.goto('/');
+    await expect(page.locator('#reader-start')).toHaveCount(0);
+    await expect(page.locator('#reader-stop')).toHaveCount(0);
+    await expect(page.locator('#reader video')).toHaveCount(0);
+    await page.locator('#reader-file').setInputFiles(PNG_PATH);
+    await expect(page.locator('#reader-text')).toHaveValue(READER_TEXT);
+    expect(await page.evaluate(() => window.__cameraCalls)).toBe(0);
+  });
 
-  const startButton = page.locator('#reader-start');
-  await startButton.scrollIntoViewIfNeeded();
-  await startButton.click();
-
-  // The reader shows the result instead of leaving it in the status line.
-  await expect(page.locator('#reader-text')).toHaveValue(READER_TEXT, { timeout: 30_000 });
-  await expect(page.locator('#reader-result')).toBeVisible();
+  test('rejects a file that is not an image', async ({ page }) => {
+    const fs = require('fs');
+    const os = require('os');
+    const file = path.join(os.tmpdir(), 'reader-notes-' + Date.now() + '.txt');
+    fs.writeFileSync(file, 'this is not a picture');
+    try {
+      await page.goto('/');
+      await page.locator('#reader-file').setInputFiles(file);
+      await expect(page.locator('#reader-status')).toContainText('Please choose an image file');
+    } finally {
+      fs.unlinkSync(file);
+    }
+  });
 });

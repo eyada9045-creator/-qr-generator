@@ -36,8 +36,6 @@
       'gen.title': '20 QR code generators',
       'gen.lede': 'Pick what you want to share. Every generator has its own page with a live preview, a guide and PNG, SVG and PDF downloads.',
       'style.title': 'Style and colours',
-      'style.dots': 'Dot style',
-      'style.corners': 'Corner style',
       'style.presets': 'Colour presets',
       'style.fg': 'QR colour',
       'style.bg': 'Background',
@@ -52,12 +50,6 @@
       'size.400': '400 px',
       'size.600': '600 px',
       'size.1000': '1000 px',
-      'dots.square': 'Square',
-      'dots.rounded': 'Rounded',
-      'dots.dots': 'Soft',
-      'corners.square': 'Square',
-      'corners.rounded': 'Rounded',
-      'corners.circle': 'Circle',
       'preset.teal': 'Teal',
       'preset.ink': 'Ink',
       'preset.blue': 'Classic blue',
@@ -83,13 +75,10 @@
       'download.copy': 'Copy content',
       'download.hint': 'PNG for screens and print · SVG is vector · PDF is a ready A4 page.',
       'reader.title': 'QR code reader',
-      'reader.lede': 'Scan with your camera or upload a picture. The code is read inside your browser and never uploaded.',
+      'reader.lede': 'Upload a picture of a QR code and read it here. The image is decoded inside your browser and never uploaded.',
       'reader.drop': 'Drop an image or click to choose one',
       'reader.dropHint': 'PNG, JPG or WebP up to 10 MB',
-      'reader.cameraHint': 'Camera preview',
-      'reader.start': 'Start camera',
-      'reader.stop': 'Stop camera',
-      'reader.cameraNote': 'Camera access stays on your device. You can stop it at any time.',
+      'reader.uploadNote': 'The reader works from a picture you upload. No camera access is requested.',
       'reader.empty': 'Your result will appear here',
       'reader.content': 'Scanned content',
       'reader.copy': 'Copy result',
@@ -98,7 +87,7 @@
       'how.s1t': 'Choose a generator',
       'how.s1p': 'Twenty tools cover links, WiFi, contact cards, menus, events, social profiles and payments.',
       'how.s2t': 'Fill in your details',
-      'how.s2p': 'Type in English or Arabic. The code updates as you go, with colours, dot styles and a centre logo.',
+      'how.s2p': 'Type in English or Arabic. The code updates as you go, with colours and a centre logo.',
       'how.s3t': 'Download and scan',
       'how.s3p': 'Save a PNG, SVG or print-ready PDF. Test it with your phone before you print or share it.',
       'faq.title': 'Frequently asked questions',
@@ -109,7 +98,7 @@
       'faq.q3': 'Do my codes expire?',
       'faq.a3': 'No. The content is stored inside the code itself, so it works forever and never depends on our servers.',
       'faq.q4': 'Is my data uploaded?',
-      'faq.a4': 'No. Codes are drawn in your browser, the reader decodes images locally, and nothing you type or scan is sent anywhere.',
+      'faq.a4': 'No. Codes are drawn in your browser, and the reader decodes the image you upload locally. Nothing you type, upload or scan is sent anywhere.',
       'faq.q5': 'Which download should I use?',
       'faq.a5': 'PNG is best for screens and social posts, SVG for designers and large prints, and the PDF gives you a ready A4 page for posters and table tents.',
       'faq.q6': 'Why does a logo still scan?',
@@ -157,13 +146,6 @@
       'reader.reading': 'Reading image…',
       'reader.imageBad': 'That image could not be opened. Try a different file.',
       'reader.loadFail': 'The QR reader could not load. Reload the page and try again.',
-      'reader.stopped': 'Camera stopped.',
-      'reader.cameraBlocked': 'Camera access was blocked. Allow camera permission in your browser, then try again — or upload an image instead.',
-      'reader.cameraInsecure': 'The camera needs a secure HTTPS connection. Open this page over HTTPS, or upload an image instead.',
-      'reader.cameraNone': 'No camera was found on this device. You can upload an image instead.',
-      'reader.cameraBusy': 'The camera is busy in another app. Close that app and try again.',
-      'reader.cameraFail': 'The camera could not start. You can upload an image instead.',
-      'reader.cameraOff': 'This browser does not support camera access. Upload an image instead.',
       'reader.copied': 'Result copied.'
     },
     ar: {
@@ -192,8 +174,6 @@
       'gen.title': '20 مولد باركود QR',
       'gen.lede': 'اختر ما تريد مشاركته. كل مولد ينشئ باركود QR حقيقيًا قابلًا للمسح مع معاينة مباشرة وتنزيل.',
       'style.title': 'التصميم والألوان',
-      'style.dots': 'شكل النقاط',
-      'style.corners': 'شكل الزوايا',
       'style.presets': 'ألوان جاهزة',
       'style.fg': 'لون الرمز',
       'style.bg': 'الخلفية',
@@ -208,12 +188,6 @@
       'size.400': '400 بكسل',
       'size.600': '600 بكسل',
       'size.1000': '1000 بكسل',
-      'dots.square': 'مربعة',
-      'dots.rounded': 'دائرية الحواف',
-      'dots.dots': 'ناعمة',
-      'corners.square': 'مربعة',
-      'corners.rounded': 'دائرية الحواف',
-      'corners.circle': 'دائرية',
       'preset.teal': 'تركوازي',
       'preset.ink': 'حبري',
       'preset.blue': 'أزرق كلاسيكي',
@@ -239,13 +213,10 @@
       'download.copy': 'نسخ المحتوى',
       'download.hint': 'PNG للشاشات والطباعة · SVG متجهي · PDF صفحة A4 جاهزة.',
       'reader.title': 'قارئ رمز QR',
-      'reader.lede': 'امسح بالكاميرا أو ارفع صورة. يُقرأ الرمز داخل متصفحك ولا تُرفع الصورة إلى أي مكان.',
+      'reader.lede': 'ارفع صورة لرمز QR واقرأه هنا. تُفكّ الصورة داخل متصفحك ولا تُرفع إلى أي مكان.',
       'reader.drop': 'أفلت صورة أو اضغط للاختيار',
       'reader.dropHint': 'PNG أو JPG أو WebP حتى 10 ميجابايت',
-      'reader.cameraHint': 'معاينة الكاميرا',
-      'reader.start': 'تشغيل الكاميرا',
-      'reader.stop': 'إيقاف الكاميرا',
-      'reader.cameraNote': 'تبقى الكاميرا على جهازك، ويمكنك إيقافها في أي وقت.',
+      'reader.uploadNote': 'يعمل القارئ على صورة ترفعها، ولا يطلب الوصول إلى الكاميرا إطلاقًا.',
       'reader.empty': 'ستظهر النتيجة هنا',
       'reader.content': 'المحتوى المقروء',
       'reader.copy': 'نسخ النتيجة',
@@ -254,7 +225,7 @@
       'how.s1t': 'اختر المولّد',
       'how.s1p': 'عشرون أداة تغطي الروابط والواي فاي وبطاقات التواصل وقوائم الطعام والمواعيد والحسابات والمدفوعات.',
       'how.s2t': 'أدخل تفاصيلك',
-      'how.s2p': 'اكتب بالعربية أو الإنجليزية. يتحدث الرمز أثناء الكتابة مع ألوان وأشكال نقاط وشعار في الوسط.',
+      'how.s2p': 'اكتب بالعربية أو الإنجليزية. يتحدث الرمز أثناء الكتابة مع ألوان وشعار في الوسط.',
       'how.s3t': 'نزّل وامسح',
       'how.s3p': 'احفظ PNG أو SVG أو ملف PDF جاهزًا للطباعة. جرّبه بهاتفك قبل الطباعة أو المشاركة.',
       'faq.title': 'الأسئلة الشائعة',
@@ -265,7 +236,7 @@
       'faq.q3': 'هل تنتهي صلاحية رموزي؟',
       'faq.a3': 'لا. المحتوى محفوظ داخل الرمز نفسه، لذا يعمل دائمًا ولا يعتمد على خوادمنا.',
       'faq.q4': 'هل تُرفع بياناتي؟',
-      'faq.a4': 'لا. تُرسم الرموز في متصفحك، ويقرأ القارئ الصور محليًا، ولا يُرسل أي شيء تكتبه أو تمسحه إلى أي مكان.',
+      'faq.a4': 'لا. تُرسم الرموز في متصفحك، ويقرأ القارئ الصورة التي ترفعها محليًا. لا يُرسل أي شيء تكتبه أو ترفعه أو تمسحه إلى أي مكان.',
       'faq.q5': 'أي صيغة تنزيل أختار؟',
       'faq.a5': 'PNG أفضل للشاشات ومنشورات التواصل، وSVG للمصممين والطباعة الكبيرة، وملف PDF يمنحك صفحة A4 جاهزة للملصقات ولوحات الطاولات.',
       'faq.q6': 'لماذا يبقى الرمز قابلًا للمسح مع شعار؟',
@@ -313,13 +284,6 @@
       'reader.reading': 'جارٍ قراءة الصورة…',
       'reader.imageBad': 'تعذّر فتح الصورة. جرّب ملفًا آخر.',
       'reader.loadFail': 'تعذّر تحميل القارئ. أعد تحميل الصفحة وحاول مرة أخرى.',
-      'reader.stopped': 'تم إيقاف الكاميرا.',
-      'reader.cameraBlocked': 'تم حظر الوصول إلى الكاميرا. اسمح بالوصول من إعدادات المتصفح ثم حاول مرة أخرى — أو ارفع صورة بدلًا من ذلك.',
-      'reader.cameraInsecure': 'تحتاج الكاميرا إلى اتصال آمن عبر HTTPS. افتح الصفحة عبر HTTPS، أو ارفع صورة بدلًا من ذلك.',
-      'reader.cameraNone': 'لا توجد كاميرا في هذا الجهاز. يمكنك رفع صورة بدلًا من ذلك.',
-      'reader.cameraBusy': 'الكاميرا مستخدمة في تطبيق آخر. أغلقه ثم حاول مرة أخرى.',
-      'reader.cameraFail': 'تعذّر تشغيل الكاميرا. يمكنك رفع صورة بدلًا من ذلك.',
-      'reader.cameraOff': 'هذا المتصفح لا يدعم الوصول إلى الكاميرا. ارفع صورة بدلًا من ذلك.',
       'reader.copied': 'تم نسخ النتيجة.'
     }
   };
@@ -899,8 +863,6 @@
   var style = {
     fg: '#111827',
     bg: '#ffffff',
-    dot: 'square',
-    corner: 'square',
     size: '400',
     logo: 'none',
     logoImage: null,
@@ -922,8 +884,6 @@
   var toolDesc = document.getElementById('tool-desc');
   var toolIcon = document.getElementById('tool-icon');
   var toolGuideLink = document.getElementById('tool-guide-link');
-  var dotPicker = document.getElementById('dot-picker');
-  var cornerPicker = document.getElementById('corner-picker');
   var presetsEl = document.getElementById('presets');
   var qrColorInput = document.getElementById('qr-color');
   var bgColorInput = document.getElementById('bg-color');
@@ -1316,29 +1276,7 @@
 
   /* ================================================================ style */
 
-  var DOT_GLYPHS = {
-    square: '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="6" height="6" fill="currentColor"/><rect x="13" y="5" width="6" height="6" fill="currentColor"/><rect x="21" y="5" width="6" height="6" fill="currentColor"/><rect x="5" y="13" width="6" height="6" fill="currentColor"/><rect x="21" y="13" width="6" height="6" fill="currentColor"/><rect x="5" y="21" width="6" height="6" fill="currentColor"/><rect x="13" y="21" width="6" height="6" fill="currentColor"/><rect x="21" y="21" width="6" height="6" fill="currentColor"/></svg>',
-    rounded: '<svg viewBox="0 0 32 32" aria-hidden="true"><g fill="currentColor"><rect x="5" y="5" width="6" height="6" rx="2"/><rect x="13" y="5" width="6" height="6" rx="2"/><rect x="21" y="5" width="6" height="6" rx="2"/><rect x="5" y="13" width="6" height="6" rx="2"/><rect x="21" y="13" width="6" height="6" rx="2"/><rect x="5" y="21" width="6" height="6" rx="2"/><rect x="13" y="21" width="6" height="6" rx="2"/><rect x="21" y="21" width="6" height="6" rx="2"/></g></svg>',
-    dots: '<svg viewBox="0 0 32 32" aria-hidden="true"><g fill="currentColor"><circle cx="8" cy="8" r="2.6"/><circle cx="16" cy="8" r="2.6"/><circle cx="24" cy="8" r="2.6"/><circle cx="8" cy="16" r="2.6"/><circle cx="24" cy="16" r="2.6"/><circle cx="8" cy="24" r="2.6"/><circle cx="16" cy="24" r="2.6"/><circle cx="24" cy="24" r="2.6"/></g></svg>'
-  };
-
-  var CORNER_GLYPHS = {
-    square: '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="10" height="10" fill="none" stroke="currentColor" stroke-width="3"/><rect x="18" y="18" width="10" height="10" fill="none" stroke="currentColor" stroke-width="3"/></svg>',
-    rounded: '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="10" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><rect x="18" y="18" width="10" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="3"/></svg>',
-    circle: '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="9" cy="9" r="5" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="23" cy="23" r="5" fill="none" stroke="currentColor" stroke-width="3"/></svg>'
-  };
-
   function renderStyleControls() {
-    dotPicker.innerHTML = Core.DOTS.map(function (dot) {
-      return '<button class="pick" type="button" data-dot="' + dot.id + '" aria-pressed="' + (style.dot === dot.id) + '">' +
-        (DOT_GLYPHS[dot.id] || DOT_GLYPHS.square) + '<span>' + escapeHTML(t('dots.' + dot.id)) + '</span></button>';
-    }).join('');
-
-    cornerPicker.innerHTML = Core.CORNERS.map(function (corner) {
-      return '<button class="pick" type="button" data-corner="' + corner.id + '" aria-pressed="' + (style.corner === corner.id) + '">' +
-        (CORNER_GLYPHS[corner.id] || CORNER_GLYPHS.square) + '<span>' + escapeHTML(t('corners.' + corner.id)) + '</span></button>';
-    }).join('');
-
     presetsEl.innerHTML = Core.PRESETS.map(function (preset) {
       var label = t('preset.' + preset.id);
       return '<button class="preset" type="button" data-preset="' + preset.id + '" aria-pressed="' +
@@ -1346,22 +1284,6 @@
         'style="background:linear-gradient(135deg,' + preset.fg + ' 50%,' + preset.bg + ' 50%)"></button>';
     }).join('');
   }
-
-  dotPicker.addEventListener('click', function (event) {
-    var button = event.target.closest('[data-dot]');
-    if (!button) { return; }
-    style.dot = button.getAttribute('data-dot');
-    renderStyleControls();
-    update();
-  });
-
-  cornerPicker.addEventListener('click', function (event) {
-    var button = event.target.closest('[data-corner]');
-    if (!button) { return; }
-    style.corner = button.getAttribute('data-corner');
-    renderStyleControls();
-    update();
-  });
 
   presetsEl.addEventListener('click', function (event) {
     var button = event.target.closest('[data-preset]');
@@ -1444,7 +1366,7 @@
   }
 
   function options() {
-    return { fg: style.fg, bg: style.bg, dot: style.dot, corner: style.corner, logo: resolveLogo() };
+    return { fg: style.fg, bg: style.bg, logo: resolveLogo() };
   }
 
   /* ================================================================ preview */
@@ -1635,17 +1557,9 @@
   var readerText = document.getElementById('reader-text');
   var readerCopy = document.getElementById('reader-copy');
   var readerOpen = document.getElementById('reader-open');
-  var readerStart = document.getElementById('reader-start');
-  var readerStop = document.getElementById('reader-stop');
-  var readerVideo = document.getElementById('reader-video');
-  var readerStage = document.getElementById('reader-stage');
-  var readerPlaceholder = document.getElementById('reader-camera-placeholder');
   var readerCanvas = document.getElementById('reader-canvas');
   var readerCtx = readerCanvas.getContext('2d', { willReadFrequently: true });
 
-  var stream = null;
-  var scanFrame = null;
-  var lastScan = 0;
   var readerHasResult = false;
 
   function readerMessage(text, isError) {
@@ -1792,96 +1706,6 @@
     if (file) { handleReaderFile(file); }
   });
 
-  function stopCamera(showMessage) {
-    if (scanFrame) { cancelAnimationFrame(scanFrame); scanFrame = null; }
-    if (stream) {
-      stream.getTracks().forEach(function (track) { track.stop(); });
-      stream = null;
-    }
-    readerVideo.srcObject = null;
-    readerVideo.hidden = true;
-    readerStage.hidden = false;
-    readerPlaceholder.hidden = false;
-    readerStart.hidden = false;
-    readerStop.hidden = true;
-    if (showMessage) { readerMessage(t('reader.stopped'), false); }
-  }
-
-  function tick(now) {
-    if (!stream) { return; }
-    if (now - lastScan >= 120 && readerVideo.readyState >= 2 && readerVideo.videoWidth) {
-      lastScan = now;
-      var maxSide = 720;
-      var scale = Math.min(1, maxSide / Math.max(readerVideo.videoWidth, readerVideo.videoHeight));
-      var w = Math.round(readerVideo.videoWidth * scale);
-      var h = Math.round(readerVideo.videoHeight * scale);
-      if (readerCanvas.width !== w || readerCanvas.height !== h) {
-        readerCanvas.width = w;
-        readerCanvas.height = h;
-      }
-      readerCtx.drawImage(readerVideo, 0, 0, w, h);
-      var result = decodePixels(readerCtx.getImageData(0, 0, w, h));
-      if (result) {
-        stopCamera();
-        showReaderResult(result);
-        return;
-      }
-    }
-    scanFrame = requestAnimationFrame(tick);
-  }
-
-  function cameraError(error) {
-    stopCamera();
-    var name = error && error.name ? error.name : '';
-    if (name === 'NotAllowedError' || name === 'SecurityError') { readerMessage(t('reader.cameraBlocked'), true); }
-    else if (name === 'NotFoundError' || name === 'DevicesNotFoundError') { readerMessage(t('reader.cameraNone'), true); }
-    else if (name === 'NotReadableError' || name === 'TrackStartError') { readerMessage(t('reader.cameraBusy'), true); }
-    else { readerMessage(t('reader.cameraFail'), true); }
-    readerStart.hidden = false;
-    readerStart.disabled = false;
-  }
-
-  function startCamera() {
-    if (!window.isSecureContext) {
-      readerMessage(t('reader.cameraInsecure'), true);
-      return;
-    }
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      readerMessage(t('reader.cameraOff'), true);
-      return;
-    }
-    readerStart.disabled = true;
-    ensureJsQR().then(function (ready) {
-      if (!ready) {
-        readerMessage(t('reader.loadFail'), true);
-        readerStart.disabled = false;
-        return;
-      }
-      openCamera();
-    });
-  }
-
-  function openCamera() {
-    navigator.mediaDevices.getUserMedia({
-      video: { facingMode: 'environment' }
-    }).then(function (mediaStream) {
-      stream = mediaStream;
-      readerVideo.srcObject = mediaStream;
-      readerVideo.hidden = false;
-      readerPlaceholder.hidden = true;
-      readerStart.hidden = true;
-      readerStop.hidden = false;
-      readerStart.disabled = false;
-      return readerVideo.play();
-    }).then(function () {
-      lastScan = 0;
-      scanFrame = requestAnimationFrame(tick);
-    }).catch(cameraError);
-  }
-
-  readerStart.addEventListener('click', startCamera);
-  readerStop.addEventListener('click', function () { stopCamera(true); });
-
   function copyReaderResult() {
     if (!readerText.value) { return; }
     copyText(readerText.value).then(function () {
@@ -1892,11 +1716,6 @@
   }
 
   readerCopy.addEventListener('click', copyReaderResult);
-  window.addEventListener('pagehide', function () { stopCamera(); });
-  // Leaving the tab must release the camera, not just closing the page.
-  document.addEventListener('visibilitychange', function () {
-    if (document.hidden) { stopCamera(); }
-  });
 
   /* ================================================================ boot */
 

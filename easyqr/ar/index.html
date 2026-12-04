@@ -154,16 +154,6 @@
 
       <div class="customize">
         <h3 data-i18n="style.title">التصميم والألوان</h3>
-        <div class="style-grid">
-          <div class="field">
-            <span class="label" data-i18n="style.dots">شكل النقاط</span>
-            <div class="pick-row" id="dot-picker" role="group"></div>
-          </div>
-          <div class="field">
-            <span class="label" data-i18n="style.corners">شكل الزوايا</span>
-            <div class="pick-row" id="corner-picker" role="group"></div>
-          </div>
-        </div>
         <p class="label" data-i18n="style.presets">ألوان جاهزة</p>
         <div class="presets" id="presets"></div>
         <div class="style-grid three">
@@ -227,7 +217,7 @@
   <section class="wrap section" id="reader" aria-labelledby="reader-title">
     <div class="section-head">
       <h2 id="reader-title" data-i18n="reader.title">قارئ رمز QR</h2>
-      <p data-i18n="reader.lede">امسح بالكاميرا أو ارفع صورة. يُقرأ الرمز داخل متصفحك ولا تُرفع الصورة إلى أي مكان.</p>
+      <p data-i18n="reader.lede">ارفع صورة لرمز QR واقرأه هنا. تُفكّ الصورة داخل متصفحك ولا تُرفع إلى أي مكان.</p>
     </div>
     <div class="reader-grid">
       <div class="card reader-input">
@@ -237,21 +227,8 @@
           <span data-i18n="reader.dropHint">PNG أو JPG أو WebP حتى 10 ميجابايت</span>
           <input class="sr-only" id="reader-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp">
         </label>
-        <div class="camera">
-          <div class="camera-stage" id="reader-stage">
-            <video id="reader-video" playsinline muted hidden></video>
-            <div class="camera-placeholder" id="reader-camera-placeholder">
-              <svg viewBox="0 0 32 32" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 10V6h4M27 10V6h-4M5 22v4h4M27 22v4h-4"/><circle cx="16" cy="16" r="5"/></svg>
-              <span data-i18n="reader.cameraHint">معاينة الكاميرا</span>
-            </div>
-            <canvas id="reader-canvas" width="1024" height="1024" hidden></canvas>
-          </div>
-          <div class="btn-row">
-            <button class="btn btn-primary" id="reader-start" type="button" data-i18n="reader.start">تشغيل الكاميرا</button>
-            <button class="btn btn-ghost" id="reader-stop" type="button" hidden data-i18n="reader.stop">إيقاف الكاميرا</button>
-          </div>
-          <p class="hint" data-i18n="reader.cameraNote">تبقى الكاميرا على جهازك، ويمكنك إيقافها في أي وقت.</p>
-        </div>
+        <canvas id="reader-canvas" width="1024" height="1024" hidden></canvas>
+        <p class="hint" data-i18n="reader.uploadNote">يعمل القارئ على صورة ترفعها، ولا يطلب الوصول إلى الكاميرا إطلاقًا.</p>
       </div>
       <div class="card reader-output">
         <div class="reader-empty" id="reader-empty">
@@ -311,7 +288,7 @@
       <article class="card step">
         <span class="step-num">2</span>
         <h3 data-i18n="how.s2t">أدخل تفاصيلك</h3>
-        <p data-i18n="how.s2p">اكتب بالعربية أو الإنجليزية. يتحدث الرمز أثناء الكتابة مع ألوان وأشكال نقاط وشعار في الوسط.</p>
+        <p data-i18n="how.s2p">اكتب بالعربية أو الإنجليزية. يتحدث الرمز أثناء الكتابة مع ألوان وشعار في الوسط.</p>
       </article>
       <article class="card step">
         <span class="step-num">3</span>

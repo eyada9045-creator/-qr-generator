@@ -1,7 +1,7 @@
 /* Paste support for the QR reader.
 
-   The reader already accepts a camera picture and a file from disk; this adds
-   the third way most people actually get a screenshot to a page: Ctrl+V. The
+   The reader already accepts an image file from disk; this adds the other way
+   most people actually get a screenshot to a page: Ctrl+V. The
    clipboard image is handed to the reader's own file input, so decoding,
    messages and result rendering all stay in js/app.js where they already live. */
 (function () {

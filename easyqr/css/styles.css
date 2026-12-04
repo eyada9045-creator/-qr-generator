@@ -17,7 +17,6 @@
   --surface: #FFFFFF;         /* cards, inputs, header */
   --surface-2: #E8F6F3;       /* soft tint: chips, table headers, hover */
   --accent: #CCFBF1;
-  --on-dark: #E2E8F0;         /* text on the camera stage */
   --header-bg: rgba(255, 255, 255, .92);
   /* the code itself is always drawn on white so it always scans, in any theme */
   --qr-surface: #FFFFFF;
@@ -235,7 +234,7 @@ img, svg { max-width: 100%; }
 /* A 3 px ring in the darker teal reads clearly on the page background and on
    the teal fill itself (7.6:1 against white, 2.8:1 against --teal). */
 .btn:focus-visible, .lang-btn:focus-visible, .tool-card:focus-visible,
-.pick:focus-visible, .mode-btn:focus-visible, .drop:focus-within {
+.mode-btn:focus-visible, .drop:focus-within {
   outline: 3px solid var(--teal-dark); outline-offset: 2px;
 }
 .btn-primary { background: var(--primary); color: var(--on-primary); box-shadow: 0 10px 22px -14px rgba(15, 118, 110, .9); }
@@ -368,16 +367,6 @@ select.input { appearance: auto; }
 .style-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
 .style-grid.three { grid-template-columns: repeat(3, 1fr); margin-top: .9rem; }
 .style-grid.two { grid-template-columns: 1fr 1fr; margin-top: .9rem; }
-.pick-row { display: flex; gap: .4rem; flex-wrap: wrap; }
-.pick-row .pick { flex: 1 1 4.6rem; }
-.pick {
-  flex: 1; border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius-sm);
-  padding: .45rem .3rem; font: inherit; font-size: .78rem; font-weight: 600; color: var(--muted);
-  cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: .2rem;
-}
-.pick svg { width: 30px; height: 30px; }
-.pick[aria-pressed="true"] { border-color: var(--teal); color: var(--teal-dark); background: var(--teal-soft); }
-
 .presets { display: flex; flex-wrap: wrap; gap: .5rem; margin: .4rem 0 .2rem; }
 .preset {
   width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--surface);
@@ -410,7 +399,10 @@ select.input { appearance: auto; }
 }
 
 /* ---------- reader ---------- */
-.reader-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; align-items: start; }
+.reader-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; align-items: stretch; }
+.reader-input { display: flex; flex-direction: column; gap: .6rem; }
+.reader-input .drop { flex: 1 1 auto; }
+.reader-input .hint { margin: 0; }
 .reader-input, .reader-output { padding: 1.25rem; min-width: 0; }
 .drop {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .4rem;
@@ -420,13 +412,6 @@ select.input { appearance: auto; }
 .drop:hover, .drop.is-drag { border-color: var(--teal); background: var(--teal-soft); }
 .drop strong { font-size: .95rem; }
 .drop span { color: var(--muted); font-size: .8rem; }
-.camera { margin-top: 1rem; }
-.camera-stage {
-  position: relative; background: var(--navy); border-radius: var(--radius-lg); overflow: hidden;
-  min-height: 180px; display: grid; place-items: center;
-}
-.camera-stage video { width: 100%; display: block; max-height: 320px; object-fit: cover; }
-.camera-placeholder { display: flex; flex-direction: column; align-items: center; gap: .4rem; color: var(--on-dark); font-size: .82rem; padding: 2rem; }
 .reader-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem; text-align: center; color: var(--muted); min-height: 240px; }
 .reader-result { display: flex; flex-direction: column; gap: .5rem; }
 .reader-type {
@@ -522,10 +507,6 @@ select.input { appearance: auto; }
 @media (max-width: 360px) {
   .tool-grid { grid-template-columns: 1fr; }
   .tool-card .t-desc { display: block; }
-  /* The style swatches already wrap (see .pick-row); on the narrowest phones
-     they only need tighter padding so three still fit in a row. */
-  .pick { padding: .4rem .2rem; }
-  .pick svg { width: 26px; height: 26px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -774,11 +755,10 @@ select.input { appearance: auto; }
 
 /* ---------- 44 px touch targets ---------- */
 @media (max-width: 760px) {
-  .site-nav a, .footer-nav a, .btn-link, .pick, .faq summary,
+  .site-nav a, .footer-nav a, .btn-link, .faq summary,
   .cookie-actions button, .preset, .menu-remove, .btn { min-height: 44px; }
   .footer-nav a, .btn-link { display: inline-flex; align-items: center; }
   .faq summary { display: flex; align-items: center; }
-  .pick { justify-content: center; }
   .footer-nav { gap: .2rem 1rem; }
 }
 

@@ -80,16 +80,6 @@
 
       <div class="customize">
         <h3 data-i18n="style.title">Style and colours</h3>
-        <div class="style-grid">
-          <div class="field">
-            <span class="label" data-i18n="style.dots">Dot style</span>
-            <div class="pick-row" id="dot-picker" role="group"></div>
-          </div>
-          <div class="field">
-            <span class="label" data-i18n="style.corners">Corner style</span>
-            <div class="pick-row" id="corner-picker" role="group"></div>
-          </div>
-        </div>
         <p class="label" data-i18n="style.presets">Colour presets</p>
         <div class="presets" id="presets"></div>
         <div class="style-grid three">
@@ -188,7 +178,7 @@
 <section class="wrap section" id="reader" hidden aria-hidden="true" aria-labelledby="reader-title">
     <div class="section-head">
       <h2 id="reader-title" data-i18n="reader.title">QR code reader</h2>
-      <p data-i18n="reader.lede">Scan with your camera or upload a picture. The code is read inside your browser and never uploaded.</p>
+      <p data-i18n="reader.lede">Upload a picture of a QR code and read it here. The image is decoded inside your browser and never uploaded.</p>
     </div>
     <div class="reader-grid">
       <div class="card reader-input">
@@ -198,21 +188,8 @@
           <span data-i18n="reader.dropHint">PNG, JPG or WebP up to 10 MB</span>
           <input class="sr-only" id="reader-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp">
         </label>
-        <div class="camera">
-          <div class="camera-stage" id="reader-stage">
-            <video id="reader-video" playsinline muted hidden></video>
-            <div class="camera-placeholder" id="reader-camera-placeholder">
-              <svg viewBox="0 0 32 32" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 10V6h4M27 10V6h-4M5 22v4h4M27 22v4h-4"/><circle cx="16" cy="16" r="5"/></svg>
-              <span data-i18n="reader.cameraHint">Camera preview</span>
-            </div>
-            <canvas id="reader-canvas" width="1024" height="1024" hidden></canvas>
-          </div>
-          <div class="btn-row">
-            <button class="btn btn-primary" id="reader-start" type="button" data-i18n="reader.start">Start camera</button>
-            <button class="btn btn-ghost" id="reader-stop" type="button" hidden data-i18n="reader.stop">Stop camera</button>
-          </div>
-          <p class="hint" data-i18n="reader.cameraNote">Camera access stays on your device. You can stop it at any time.</p>
-        </div>
+        <canvas id="reader-canvas" width="1024" height="1024" hidden></canvas>
+        <p class="hint" data-i18n="reader.uploadNote">The reader works from a picture you upload. No camera access is requested.</p>
       </div>
       <div class="card reader-output">
         <div class="reader-empty" id="reader-empty">

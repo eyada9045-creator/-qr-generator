@@ -66,17 +66,17 @@
     <p>QR Generator was built the other way round. No account, no watermark, no trial, no credit card. The interface switches between English and Arabic, the layout mirrors for right-to-left reading, and Arabic text inside a code is stored as UTF-8 so phones display it correctly rather than as a row of symbols.</p>
 
     <h2>What you can make here</h2>
-    <p>Twenty generators, each with the same live preview, colours, dot styles, centre logo and PNG, SVG or PDF download:</p>
+    <p>Twenty generators, each with the same live preview, colours, centre logo and PNG, SVG or PDF download. Every code uses the standard square module so it scans reliably:</p>
     <ul>
       <li><strong>Sharing:</strong> links, plain text, email, phone calls, SMS, WhatsApp, Telegram.</li>
       <li><strong>Places and people:</strong> WiFi networks, locations and directions, contact cards, social profiles.</li>
       <li><strong>Business:</strong> restaurant menus, coupons, Google reviews, PayPal and Bitcoin payments, app store links, documents, video.</li>
       <li><strong>Time:</strong> calendar events that add themselves to the phone's diary.</li>
     </ul>
-    <p>There is also a reader: point the camera at a code or upload a picture of one, and the content appears as text you can copy or open.</p>
+    <p>There is also a reader: upload a picture of a code, and the content appears as text you can copy or open. It works from an image file rather than a live camera, so it asks for no camera permission.</p>
 
     <h2>How it works</h2>
-    <p>Everything is drawn in your browser. The page loads a small JavaScript library, takes what you typed, and paints the QR pattern onto a canvas on your device. The downloads are produced from that canvas. The reader works the same way in reverse: the image or camera frame is decoded locally.</p>
+    <p>Everything is drawn in your browser. The page loads a small JavaScript library, takes what you typed, and paints the QR pattern onto a canvas on your device. The downloads are produced from that canvas. The reader works the same way in reverse: the image you upload is decoded locally.</p>
     <p>That design has consequences worth knowing:</p>
     <ul>
       <li><strong>Nothing you type is uploaded.</strong> There is no server that stores your WiFi password, your menu or your phone number, because there is no need for one.</li>
