@@ -1,0 +1,42 @@
+name: Publish verified camera removal
+
+# One-off job: applies the reviewed camera-removal change to main, verifies it
+# byte-for-byte, runs the production build, pushes, and removes itself. The
+# publisher script lives on the freebuff-publish-probe branch only.
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Fetch the publisher script
+        run: |
+          git fetch --no-tags origin freebuff-publish-probe
+          git show origin/freebuff-publish-probe:publish_once.py > /tmp/publish_once.py
+
+      - name: Apply the change, verify it and build
+        run: python3 /tmp/publish_once.py
+
+      - name: Commit and push to main
+        run: |
+          git config user.name "eyada9045-creator"
+          git config user.email "eyada9045@gmail.com"
+          git rm -q .github/workflows/publish-once.yml
+          git add -A
+          git commit -m "Remove camera scanning and non-square QR module styles" -m "The reader now works only from an uploaded image: the camera markup, the getUserMedia code, the camera status strings and the permissions policy entry are gone, and the page says no camera access is requested. Every code is drawn with the standard square module, so the dot and corner style pickers and their drawing paths are removed. Page copy, the Arabic strings, the 404 text and the tests are updated to match; titles, descriptions, canonical URLs, structured data and the AdSense tag are unchanged."
+          git push origin HEAD:main
