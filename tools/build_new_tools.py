@@ -659,14 +659,19 @@ def sitemap_add(entries):
         for lang, slug in (("en", en_slug), ("ar", ar_slug)):
             if f"<loc>{BASE}{slug}</loc>" in doc:
                 continue
+            # The sitemap schema declares <url> as an ordered sequence:
+            # loc, lastmod, changefreq, priority, then extension elements such as
+            # xhtml:link. Google's parser enforces that order and rejects the
+            # whole file when it is wrong, so the alternates go last.
             blocks.append(
                 "  <url>\n    <loc>%s%s</loc>\n"
+                "    <lastmod>%s</lastmod>\n    <changefreq>monthly</changefreq>\n"
+                "    <priority>%s</priority>\n"
                 '    <xhtml:link rel="alternate" hreflang="en" href="%s%s"/>\n'
                 '    <xhtml:link rel="alternate" hreflang="ar" href="%s%s"/>\n'
                 '    <xhtml:link rel="alternate" hreflang="x-default" href="%s%s"/>\n'
-                "    <lastmod>%s</lastmod>\n    <changefreq>monthly</changefreq>\n"
-                "    <priority>%s</priority>\n  </url>\n"
-                % (BASE, slug, BASE, en_slug, BASE, ar_slug, BASE, en_slug, TODAY, priority))
+                "  </url>\n"
+                % (BASE, slug, TODAY, priority, BASE, en_slug, BASE, ar_slug, BASE, en_slug))
     if blocks:
         doc = doc.replace("</urlset>", "".join(blocks) + "</urlset>")
         path.write_text(doc, encoding="utf-8")

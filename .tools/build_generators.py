@@ -335,7 +335,13 @@ def sitemap(entries):
         if en is None:
             continue
         loc = f"{BASE}{path}"
-        source = SRC / (path.strip("/").replace("/", "/") + ".html") if path != "/" else SRC / "index.html"
+        rel = path.strip("/")
+        if not rel:
+            source = SRC / "index.html"
+        elif path.endswith("/"):
+            source = SRC / rel / "index.html"
+        else:
+            source = SRC / f"{rel}.html"
         lastmod = git_date(source) if source.exists() else TODAY
         alts = ""
         if ar is not None:
